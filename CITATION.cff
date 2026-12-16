@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Certified Unitary Exponentiation of Non-Anti-Hermitian Effective Generators: Projection Bounds, Logarithmic Perturbation, and A Posteriori Error Certification"
+message: >-
+  If you use this software or data, please cite it using the metadata
+  from this file.
+type: dataset
+authors:
+  - family-names: "Hernández Gómez"
+    given-names: "Fernando José"
+    # PENDING-AUTHOR: add "orcid" and "affiliation" here
+version: 1.0.0
+date-released: "2026-12-11"
+license: MIT
+abstract: >-
+  Companion code and data for the manuscript "Certified Unitary Exponentiation
+  of Non-Anti-Hermitian Effective Generators: Projection Bounds, Logarithmic
+  Perturbation, and A Posteriori Error Certification". Includes a reproducible
+  benchmark (E1-E5), a verification suite for the a posteriori certificate
+  chain, released CSV artifacts, and supplementary figures.
+keywords:
+  - matrix exponential
+  - anti-Hermitian projection
+  - matrix logarithm perturbation
+  - multi-product formulas
+  - a posteriori error certificate
+  - polar decomposition
+repository-code: "https://github.com/matematicas521GitHub/certified-unitary-exponentiation"
+# PENDING-REPO: replace with the final repository URL and add the Zenodo DOI
+# as a related identifier once the deposit is created.
