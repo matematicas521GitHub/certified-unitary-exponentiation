@@ -1,0 +1,60 @@
+Ejecutando E1: perturbaciones generales (primarias) y hermíticas (control)...
+  calibracion eps_exp por dimension: {8: '3.98e-16', 16: '3.83e-16', 32: '4.39e-16'}
+Ejecutando E2: MPF orden 4 (Richardson) en Heisenberg q=3,4...
+Ejecutando E3: Polar vs PEGE con certificados de la misma forma...
+Ejecutando E4: régimen de aceptación tau y escalamiento...
+Ejecutando E5: control negativo Trotter...
+
+=== ORDEN DEL MPF (E2): err(k2=2k1)/err(k1) debe ~ 1/16 por orden 4 ===
+  q=3, t=1.0: 2.053e-01 -> 1.497e-02 -> 9.362e-04 (razones 13.7, 16.0)
+  q=4, t=1.0: 5.008e-01 -> 6.926e-02 -> 4.028e-03 (razones 7.2, 17.2)
+
+=== E2: condición verificable y cota C <= L_log*eps ===
+  checkable_ok: 11/18; C_bound_ok: 11/11 entre los verificables; safe_branch: 18/18
+  slack C/Llog*eps: min 0.000 max 0.144
+  defect_42_ok (thm:defect sobre U_mpf): 18/18
+  cobertura PEGE E2: 18/18
+
+=== E1: validez y holgura (familia general) ===
+ d  norm_S  valid_rate  mean_tightness  min_tightness  max_tightness  struct_valid_rate
+ 8 0.00001         1.0        0.377218       0.249506       0.468543                0.0
+ 8 0.00100         1.0        0.385456       0.306715       0.492029                0.0
+ 8 0.01000         1.0        0.378441       0.286332       0.437892                0.0
+ 8 0.10000         1.0        0.355801       0.283744       0.437175                0.0
+16 0.00001         1.0        0.382237       0.339409       0.428270                0.0
+16 0.00100         1.0        0.388331       0.343486       0.432915                0.0
+16 0.01000         1.0        0.390056       0.340558       0.485920                0.0
+16 0.10000         1.0        0.354222       0.314280       0.407380                0.0
+32 0.00001         1.0        0.395666       0.371659       0.451711                0.0
+32 0.00100         1.0        0.392568       0.353244       0.416618                0.0
+32 0.01000         1.0        0.387995       0.355649       0.426675                0.0
+32 0.10000         1.0        0.370310       0.350067       0.392437                0.0
+
+=== E3: Polar vs PEGE (agregado) ===
+ d  norm_S  mean_err_polar  mean_err_pege_gen  mean_err_pege_op  polar_cert_rate  pege_cert_rate  time_polar_ms  time_pege_gen_ms  time_pege_e2e_ms
+16   0.001        0.000958           0.000958          0.000958              1.0             1.0       0.058906          0.156611          1.398266
+16   0.010        0.009445           0.009444          0.009444              1.0             1.0       0.061032          0.158887          1.424860
+16   0.050        0.050410           0.050408          0.050408              1.0             1.0       0.060720          0.159741          1.431029
+32   0.001        0.000971           0.000971          0.000971              1.0             1.0       0.198538          0.347480          2.529856
+32   0.010        0.009732           0.009732          0.009732              1.0             1.0       0.197296          0.345697          2.546628
+32   0.050        0.047356           0.047357          0.047357              1.0             1.0       0.201939          0.350475          2.617046
+64   0.001        0.000985           0.000985          0.000985              1.0             1.0       0.931986          1.361433          7.972130
+64   0.010        0.009730           0.009730          0.009730              1.0             1.0       0.935035          1.358570          8.104039
+64   0.050        0.048485           0.048488          0.048488              1.0             1.0       0.929263          1.332581          8.093153
+
+=== E4: aceptación por tamaño estructural ===
+ norm_S  n  accept_rate  true_below_rate  mean_err  mean_bound
+ 0.0001  5          1.0              1.0  0.000091    0.000235
+ 0.0050  5          0.0              1.0  0.005266    0.012386
+ 0.0150  5          0.0              0.0  0.013608    0.036259
+ 0.0500  5          0.0              0.0  0.048178    0.123916
+
+=== E5: control Trotter ===
+ trotter_steps_r  err_commutation  unitarity_defect  norm_S_effective  branch_safe
+               2         0.335360      5.406517e-16      9.384750e-16         True
+               4         0.080973      1.153186e-15      1.008974e-15         True
+               8         0.019982      2.886580e-15      1.535148e-15         True
+              16         0.004978      5.868407e-15      3.409982e-15         True
+              32         0.001243      1.284178e-14      6.479806e-15         True
+
+Archivos generados en /home/z/my-project/scripts/outputs_benchmark: results_E1..E5_raw.csv y article_tables.tex
