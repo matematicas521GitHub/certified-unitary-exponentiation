@@ -3,26 +3,32 @@
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/matematicas521GitHub/certified-unitary-exponentiation/blob/main/notebook/certified_unitary_exponentiation_colab.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Paper](https://img.shields.io/badge/paper-main.pdf-blue)](paper/main.pdf)
+[![ORCID](https://img.shields.io/badge/ORCID-0000--0002--5132--2769-A6CE39.svg)](https://orcid.org/0000-0002-5132-2769)
+<!-- Once Zenodo mints the DOI after publishing the v1.0.0 release, uncomment:
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+-->
 
 Companion repository for the manuscript:
 
 > **Certified Unitary Exponentiation of Non-Anti-Hermitian Effective Generators:
-> Projection Bounds, Logarithmic Perturbation, and A Posteriori Error Certification**
-> Fernando José Hernández Gómez, 2026.
+> Projection Bounds, Logarithmic Perturbation, and A Posteriori Error Certification**  
+> Fernando José Hernández Gómez (2026)  
+> Department of Investigation & Department of General Education (Mathematics),  
+> Keiser University Latin American Campus, San Marcos, Nicaragua · [ORCID: 0000-0002-5132-2769](https://orcid.org/0000-0002-5132-2769)
 
 > **TL;DR (ES).** Este repositorio contiene todo lo necesario para reproducir el
 > manuscrito `paper/main.tex`: el código del benchmark (`code/`), los datos
 > liberados de la corrida auditada (`data/`), las figuras suplementarias
 > (`figures/`), un notebook de Google Colab que ejecuta el pipeline completo y los
-> metadatos para Zenodo (`.zenodo.json`). Modo rápido en Colab: abrir el notebook
-> y *Runtime → Run all*.
+> metadatos para Zenodo (`.zenodo.json` y `CITATION.cff`). Modo rápido en Colab:
+> abrir el notebook y *Runtime → Run all*.
 
 ## What the paper does
 
 Structure-preserving matrix-exponential methods return unitary matrices for
 anti-Hermitian generators, but effective generators from non-unitary multi-product
 formulas, noisy reconstructions, or perturbed models carry a Hermitian part
-`S`, and `exp(K + S)` is then not unitary. The paper combines
+`S`, and `exp(K + S)` is then not unitary. The paper combines:
 
 1. standard projection bounds via Duhamel's formula and the logarithmic-norm
    growth bound,
@@ -37,13 +43,13 @@ multi-product) cover every tested configuration with zero false accepts.
 
 ## Repository layout
 
-```
-├── paper/            main.tex (self-contained source, inline bibliography) + main.pdf
-├── code/             benchmark_reproducible.py, verify_*.py, experiments_fixed.py, lint_tex.py
-├── data/             released CSVs (results_E1..E5_raw.csv), article_tables.tex, benchmark_log.txt
-├── figures/          make_figures.py + 4 supplementary figures (PDF/PNG)
-├── notebook/         certified_unitary_exponentiation_colab.ipynb (Google Colab)
-└── outputs_verification/   (created by the verification scripts)
+```text
+├── paper/                main.tex (self-contained source, inline bibliography) + main.pdf
+├── code/                 benchmark_reproducible.py, verify_*.py, experiments_fixed.py, lint_tex.py
+├── data/                 released CSVs (results_E1..E5_raw.csv), article_tables.tex, benchmark_log.txt
+├── figures/              make_figures.py + 4 supplementary figures (PDF/PNG)
+├── notebook/             certified_unitary_exponentiation_colab.ipynb (Google Colab)
+└── outputs_verification/ (target directory created/used by the verification scripts)
 ```
 
 `code/benchmark_reproducible.py` is **byte-identical** to the audited script that
@@ -63,7 +69,7 @@ python code/experiments_fixed.py
 # full verification suite (~3 min): certificate coverage, branch condition, E1-E3 spot runs
 python code/verify_integration.py
 
-# full benchmark (≈ 2 min measured 77 s): regenerates data/ artifacts bit-for-bit
+# full benchmark (≈ 2 min; measured 77 s): regenerates data/ artifacts bit-for-bit
 python code/benchmark_reproducible.py     # writes code/outputs_benchmark/
 
 # supplementary figures from the released CSVs (~5 s)
@@ -108,8 +114,8 @@ figures or data files are required for compilation).
 
 ```bash
 tectonic -X compile paper/main.tex --outdir paper   # single command
-# or, with a classic TeX distribution:
-cd paper && pdflatex main.tex && pdflatex main.tex && bibtex-free (inline bibliography)
+# or, with a classic TeX distribution (inline bibliography, no BibTeX needed):
+cd paper && pdflatex main.tex && pdflatex main.tex
 ```
 
 ## Zenodo
