@@ -120,15 +120,20 @@ cd paper && pdflatex main.tex && pdflatex main.tex
 
 ## Zenodo
 
-Upload the repository archive (`certified-unitary-exponentiation.zip`) to Zenodo;
-`.zenodo.json` carries the metadata (title, creator, license, keywords) so the
-deposit is prefilled. Suggested workflow: create a GitHub release, link the
-repository in Zenodo via the GitHub–Zenodo integration, and record the concept
-DOI. **Pending author actions:** final repository name (the URL above uses the
-proposed `certified-unitary-exponentiation`), Zenodo DOI, ORCID and affiliation
-to be inserted in `paper/main.tex` (they are marked with red `\pending{}` boxes
-in the source) and in `CITATION.cff` / `.zenodo.json`.
+Upload the repository archive (`certified-unitary-exponentiation.zip`) to Zenodo,
+or link this repository directly via the GitHub–Zenodo integration after
+publishing the `v1.0.0` release; `.zenodo.json` and `CITATION.cff` provide the
+prefilled metadata (title, creator, ORCID, affiliation, license, and
+keywords). Once Zenodo mints the concept DOI, record it in `CITATION.cff`,
+`.zenodo.json`, the DOI badge at the top of this file, and `paper/main.tex`
+(verifying any remaining `\pending{}` placeholders in the manuscript source).
 
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Researcher & Outreach
+
+* **ORCID:** [0000-0002-5132-2769](https://orcid.org/0000-0002-5132-2769)
+* **GitHub:** [matematicas521GitHub](https://github.com/matematicas521GitHub)
+* **YouTube & Google Scholar:** Available via your researcher profile and channel links in `CITATION.cff` / `.zenodo.json`.
