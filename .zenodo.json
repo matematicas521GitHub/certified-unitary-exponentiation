@@ -2,30 +2,33 @@
   "title": "Certified Unitary Exponentiation of Non-Anti-Hermitian Effective Generators: Projection Bounds, Logarithmic Perturbation, and A Posteriori Error Certification",
   "creators": [
     {
-      "name": "Hern\u00e1ndez G\u00f3mez, Fernando Jos\u00e9"
+      "name": "Hernández Gómez, Fernando José",
+      "affiliation": "Department of Investigation, Department of General Education (Mathematics), Keiser University Latin American Campus, San Marcos, Nicaragua",
+      "orcid": "0000-0002-5132-2769"
     }
   ],
-  "description": "<p>Companion code and data for the manuscript \u201cCertified Unitary Exponentiation of Non-Anti-Hermitian Effective Generators\u201d. Includes the reproducible benchmark (experiments E1\u2013E5: synthetic perturbations, multi-product formulas on Heisenberg chains, polar-vs-PEGE correction comparison, tolerance regime and Trotter negative control), a verification suite for the a posteriori certificate chain, the released CSV artifacts of the audited run, supplementary figures, and a Google Colab notebook that executes the full pipeline.</p>",
+  "description": "<p>Companion code and data for the manuscript &ldquo;Certified Unitary Exponentiation of Non-Anti-Hermitian Effective Generators: Projection Bounds, Logarithmic Perturbation, and A Posteriori Error Certification&rdquo;. Includes the reproducible benchmark (experiments E1&ndash;E5: synthetic perturbations, multi-product formulas on Heisenberg chains, polar-vs-PEGE correction comparison, tolerance regime and Trotter negative control), a verification suite for the a posteriori certificate chain, the released CSV artifacts of the audited run, supplementary figures, and a Google Colab notebook that executes the full pipeline.</p>",
   "access_right": "open",
   "license": "mit",
-  "upload_type": "publication",
-  "publication_type": "preprint",
+  "upload_type": "software",
+  "version": "1.0.0",
   "language": "eng",
   "keywords": [
     "matrix exponential",
+    "unitary matrices",
     "anti-Hermitian projection",
     "matrix logarithm perturbation",
     "multi-product formulas",
     "a posteriori error certificate",
     "polar decomposition",
-    "uncertainty quantification"
+    "uncertainty quantification",
+    "reproducible research"
   ],
-  "notes": "Author affiliation, ORCID and Zenodo DOI pending insertion (also marked in paper/main.tex).",
   "related_identifiers": [
     {
       "identifier": "https://github.com/matematicas521GitHub/certified-unitary-exponentiation",
       "relation": "isSupplementTo",
-      "resource_type": "dataset",
+      "resource_type": "software",
       "scheme": "url"
     }
   ]
