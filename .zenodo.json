@@ -1,17 +1,17 @@
 {
-  "title": "Certified Unitary Exponentiation of Non-Anti-Hermitian Effective Generators: Projection Bounds, Logarithmic Perturbation, and A Posteriori Error Certification",
+  "title": "A Posteriori Error Certificates for Unitary Corrections of Non-Anti-Hermitian Effective Generators: Projection versus Polar Correction",
   "creators": [
     {
       "name": "Hernández Gómez, Fernando José",
-      "affiliation": "Department of Investigation, Department of General Education (Mathematics), Keiser University Latin American Campus, San Marcos, Nicaragua",
+      "affiliation": "Department of Investigation and Department of General Education (Mathematics), Keiser University Latin American Campus (KULAC), San Marcos, Carazo, Nicaragua",
       "orcid": "0000-0002-5132-2769"
     }
   ],
-  "description": "<p>Companion code and data for the manuscript &ldquo;Certified Unitary Exponentiation of Non-Anti-Hermitian Effective Generators: Projection Bounds, Logarithmic Perturbation, and A Posteriori Error Certification&rdquo;. Includes the reproducible benchmark (experiments E1&ndash;E5: synthetic perturbations, multi-product formulas on Heisenberg chains, polar-vs-PEGE correction comparison, tolerance regime and Trotter negative control), a verification suite for the a posteriori certificate chain, the released CSV artifacts of the audited run, supplementary figures, and a Google Colab notebook that executes the full pipeline.</p>",
+  "description": "<p>Companion code and data for the manuscript &ldquo;A Posteriori Error Certificates for Unitary Corrections of Non-Anti-Hermitian Effective Generators: Projection versus Polar Correction&rdquo;. Release <code>v1.0.1</code> covers experiments E1&ndash;E5 (general and Hermitian perturbations, multi-product formulas on Heisenberg chains, polar-vs-PEGE correction comparison, tolerance regime, and Trotter negative controls), the verification suite, released CSV artifacts, supplementary figures, and a Google Colab notebook. Supplementary experiment E6 is planned for a subsequent <code>v1.1.0</code> release.</p>",
   "access_right": "open",
   "license": "mit",
   "upload_type": "software",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "language": "eng",
   "keywords": [
     "matrix exponential",
@@ -30,6 +30,12 @@
       "relation": "isSupplementTo",
       "resource_type": "software",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25389488",
+      "relation": "isIdenticalTo",
+      "resource_type": "software",
+      "scheme": "doi"
     }
   ]
 }
