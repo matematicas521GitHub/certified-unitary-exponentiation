@@ -1,5 +1,6 @@
 # regenerated artifacts (data/ holds the canonical released copies)
 outputs_benchmark/
+code/outputs_benchmark/
 outputs_verification/
 !outputs_verification/.gitkeep
 
@@ -7,6 +8,15 @@ outputs_verification/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+
+# latex auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
 
 # OS
 .DS_Store
