@@ -3,14 +3,14 @@ title: "Certified Unitary Exponentiation of Non-Anti-Hermitian Effective Generat
 message: >-
   If you use this software or data, please cite it using the metadata
   from this file.
-type: dataset
+type: software
 authors:
   - family-names: "Hernández Gómez"
     given-names: "Fernando José"
     orcid: "https://orcid.org/0000-0002-5132-2769"
     affiliation: "Department of Investigation, Department of General Education (Mathematics), Keiser University Latin American Campus, San Marcos, Nicaragua"
 version: 1.0.0
-date-released: "2026-12-11"
+date-released: "2026-12-18"
 license: MIT
 abstract: >-
   Companion code, verification suite, and benchmark datasets (E1-E5) for the
