@@ -1,6 +1,6 @@
 PY := python3
 
-.PHONY: all paper verify verify-fast benchmark figures clean
+.PHONY: all paper verify verify-fast benchmark figures clean clean-tex
 
 all: verify-fast paper figures
 
@@ -25,5 +25,8 @@ figures:
 	$(PY) figures/make_figures.py
 
 clean:
-	rm -rf outputs_benchmark outputs_verification
+	rm -rf outputs_benchmark code/outputs_benchmark outputs_verification
 	mkdir -p outputs_verification && touch outputs_verification/.gitkeep
+
+clean-tex:
+	rm -f paper/*.aux paper/*.log paper/*.out paper/*.toc paper/*.fdb_latexmk paper/*.fls paper/*.synctex.gz
