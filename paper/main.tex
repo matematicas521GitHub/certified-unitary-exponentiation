@@ -10,6 +10,9 @@
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 \usepackage[nameinlink,capitalize]{cleveref}
 
@@ -56,7 +59,8 @@ Projection versus Polar Correction}
 \author{Fernando Jos\'e Hern\'andez G\'omez\\
 \small Department of Investigation and Department of General Education (Mathematics),\\
 \small Keiser University Latin American Campus (KULAC), San Marcos, Carazo, Nicaragua.\\
-\small \texttt{matematicas527@gmail.com} \quad ORCID: \href{https://orcid.org/0000-0002-5132-2769}{\texttt{0000-0002-5132-2769}}}
+\small \texttt{matematicas527@gmail.com} \quad
+ORCID: \href{https://orcid.org/0000-0002-5132-2769}{\texttt{0000-0002-5132-2769}}}
 
 \date{}
 
@@ -66,46 +70,51 @@ Projection versus Polar Correction}
 \begin{abstract}
 Structure-preserving matrix-exponential algorithms return unitary matrices when the
 generator is anti-Hermitian. Effective generators from multi-product formulas, noisy
-reconstructions, or perturbed models carry a Hermitian component \(S\), so \(e^{\widetilde A}\)
-with \(\widetilde A=K+S\) is not unitary; the resulting unitarity defect is of order
-\(e^{2\norm{S}_2}-1\) and cannot be removed by any algorithm that merely preserves the
-structure of its input. We develop a posteriori error certificates for the two natural
-corrections: anti-Hermitian projection of the generator (PEGE) and polar-factor correction of
-the operator. Both yield guarantees of the same form, so they differ in cost and in what they
-exploit, not in the quality of the guarantee.
+reconstructions, or perturbed models carry a Hermitian component \(S\), so
+\(e^{\widetilde A}\) with \(\widetilde A=K+S\) is not unitary; the resulting unitarity
+defect is of order \(e^{2\norm{S}_2}-1\) and cannot be removed by any algorithm that
+merely preserves the structure of its input. We develop a posteriori error certificates
+for the two natural corrections: anti-Hermitian projection of the generator (PEGE) and
+polar-factor correction of the operator. Both yield guarantees of the same form, so they
+differ in cost and in what they exploit, not in the quality of the guarantee.
 
 The analytical results are four. (i) A forward-error lemma converts the backward error
 \(\eta\) of a matrix-exponential scheme into the forward bound
-\(\norm{\widehat U-e^K}_2\le e^{\eta}-1\) (\cref{lem:fwd,ass:eta}); the lemma is elementary
-but makes the certificate independent of the particular scaling-and-squaring implementation.
-(ii) A spectral-path condition on the segment between the computed operator and a unitary
-reference gives the explicit constant \(L_{\log}\le 1/[\kappa(\kappa-r)]\)
-(\cref{prop:Llog-checkable}) and yields a non-circular bound on the Hermitian component of
-the effective generator of a multi-product formula (\cref{prop:mpf-quant}). (iii) A
-computational certificate for the computed output \(\widehat U\) separates structural,
-input-approximation, and exponentiation errors and bounds
-\(\norm{\widehat U^\dagger\widehat U-I}_2\) \emph{without} a structural term
-(\cref{thm:cert-computational}). (iv) A polar-factor certificate
-(\cref{prop:polar-cert}) shows that polar and projection satisfy the same form of bound;
-they differ in cost and in structure preservation.
+\(\norm{\widehat U-e^K}_2\le e^{\eta}-1\) (\cref{lem:fwd,ass:eta}); the lemma is
+elementary but makes the certificate independent of the particular scaling-and-squaring
+implementation. (ii) A spectral-path condition on the segment between the computed
+operator and a unitary reference gives the explicit constant
+\(L_{\log}\le 1/[\kappa(\kappa-r)]\) (\cref{prop:Llog-checkable}) and yields a
+non-circular bound on the Hermitian component of the effective generator of a
+multi-product formula (\cref{prop:mpf-quant}). (iii) A computational certificate for the
+computed output \(\widehat U\) separates structural, input-approximation, and
+exponentiation errors and bounds \(\norm{\widehat U^\dagger\widehat U-I}_2\)
+\emph{without} a structural term (\cref{thm:cert-computational}). (iv) A polar-factor
+certificate (\cref{prop:polar-cert}) shows that polar and projection satisfy the same
+form of bound; they differ in cost and in structure preservation.
 
 Numerically, the study uses a priori input bounds throughout:
 \(\eps_{\rm input}=e^{\gam\norm{E}_2}-1\) from \cref{lem:fwd} for general perturbations,
-and the multi-product order theorem of \cite[Thm.~6]{Watkins2024} for multi-product formulas.
-The certificate covers \(240/240\) general perturbations, \(240/240\) Hermitian controls,
-\(135/135\) correction comparisons, and \(18/18\) multi-product configurations. The bound of
-\cref{prop:mpf-quant} holds in all \(11\) configurations where its checkable condition holds,
-with conservative slack from \(1.2\times10^{-2}\) to \(2.9\times10^{-1}\). Acceptance at
-\(\tau=10^{-2}\) produced no false accepts, as the certificate's validity implies; its false
-rejections sit at the tolerance boundary, where the input bound of \cref{lem:fwd}
-overestimates the true input error by about a factor of \(2\). In the dense regime tested,
-polar is \(1.4\)--\(2.7\) times faster than generator-mode PEGE with the same accuracy. The
-potential advantage of PEGE is structural: \(K\) inherits the sparsity of \(\widetilde A\),
-which allows matrix-free evaluation of \(e^Kv\); no sparse benchmark is reported.
+and the multi-product order theorem of \cite[Thm.~6]{Watkins2024} for multi-product
+formulas. The certificate covers \(240/240\) general perturbations, \(240/240\) Hermitian
+controls, \(135/135\) correction comparisons, and \(18/18\) multi-product configurations.
+The bound of \cref{prop:mpf-quant} holds in all \(11\) configurations where its checkable
+condition holds, with conservative slack from \(1.2\times10^{-2}\) to
+\(2.9\times10^{-1}\). Acceptance at \(\tau=10^{-2}\) produced no false accepts, as the
+certificate's validity implies; its false rejections sit at the tolerance boundary, where
+the input bound of \cref{lem:fwd} overestimates the true input error by about a factor of
+\(2\). In the dense regime tested, polar is \(1.4\)--\(2.7\) times faster than
+generator-mode PEGE with the same accuracy; the timing difference is attributed to
+implementation details rather than algorithmic complexity, and the exact methodology is
+disclosed. A small-scale sparse demonstration (E6, \(d\le128\), supplementary to the
+archived release) shows that \(K\) inherits the sparsity of \(\widetilde A\), that sparse
+\texttt{expm\_multiply} reaches a time crossover around \(d=128\), and that polar
+requires a dense \(M\); a full sparse benchmark is left to future work.
 \end{abstract}
 
-\noindent\textbf{Keywords:} matrix exponential; anti-Hermitian projection; matrix logarithm
-perturbation; a posteriori certificate; polar correction; multi-product formulas.
+\noindent\textbf{Keywords:} matrix exponential; anti-Hermitian projection; matrix
+logarithm perturbation; a posteriori certificate; polar correction; multi-product
+formulas.
 
 \noindent\textbf{MSC 2020:} 65F60, 65F35, 65Y20, 15A16, 81P68.
 
@@ -113,67 +122,71 @@ perturbation; a posteriori certificate; polar correction; multi-product formulas
 \section{Introduction}\label{sec:intro}
 %====================================================
 
-For anti-Hermitian \(A\in\C^{d\times d}\) (\(A^\dagger=-A\)), the matrix exponential \(e^A\)
-is unitary, and its numerical evaluation is mature: scaling and squaring with backward-error
-analysis \cite{Higham2005,Higham2008}, adaptive parameter selection
-\cite{AlMohyHigham2009}, Chebyshev methods for skew-Hermitian inputs \cite{Bader2022}, and
-Lie-group preservation of the diagonal Pad\'e approximant \cite{Blanes2025}. The theory of
-these methods is well developed precisely because the input structure is known a priori and
-the algorithm is designed to preserve it.
+For anti-Hermitian \(A\in\C^{d\times d}\) (\(A^\dagger=-A\)), the matrix exponential
+\(e^A\) is unitary, and its numerical evaluation is mature: scaling and squaring with
+backward-error analysis \cite{Higham2005,Higham2008}, adaptive parameter selection
+\cite{AlMohyHigham2009}, Chebyshev methods for skew-Hermitian inputs \cite{Bader2022},
+and Lie-group preservation of the diagonal Pad\'e approximant \cite{Blanes2025}. The
+theory of these methods is well developed precisely because the input structure is known
+a priori and the algorithm is designed to preserve it.
 
-The regime we address is different. Effective generators arising from multi-product formulas
-\cite{Watkins2024,Zhuk2024}, from noisy operator reconstructions, or from perturbed physical
-models are \emph{not} necessarily anti-Hermitian: their Hermitian component \(S\) produces a
-structural loss of unitarity that standard structure-preserving algorithms do not remove,
-because those algorithms preserve the structure of the input they are given. The question is
-not how to compute \(e^{\widetilde A}\) accurately --- any backward-stable routine does that
---- but how to \emph{certify} the accuracy of the corrected operator relative to the true
-evolution \(U_\star=e^{A_\star}\), using only quantities computable a priori.
+The regime we address is different. Effective generators arising from multi-product
+formulas \cite{Watkins2024,Zhuk2024}, from noisy operator reconstructions, or from
+perturbed physical models are \emph{not} necessarily anti-Hermitian: their Hermitian
+component \(S\) produces a structural loss of unitarity that standard structure-preserving
+algorithms do not remove, because those algorithms preserve the structure of the input
+they are given. The question is not how to compute \(e^{\widetilde A}\) accurately ---
+any backward-stable routine does that --- but how to \emph{certify} the accuracy of the
+corrected operator relative to the true evolution \(U_\star=e^{A_\star}\), using only
+quantities computable a priori.
 
 \paragraph{Two correction strategies.}
 \begin{itemize}
-\item \textbf{Projection of the generator (PEGE).} Decompose \(\widetilde A=K+S\) with \(K\)
-anti-Hermitian and \(S\) Hermitian, and output \(\widehat U=\mathcal E(K)\) for any scheme
-\(\mathcal E\) preserving unitarity for anti-Hermitian inputs.
+\item \textbf{Projection of the generator (PEGE).} Decompose \(\widetilde A=K+S\) with
+\(K\) anti-Hermitian and \(S\) Hermitian, and output \(\widehat U=\mathcal E(K)\) for any
+scheme \(\mathcal E\) preserving unitarity for anti-Hermitian inputs.
 \item \textbf{Polar correction of the operator.} Output the polar factor \(Q\) of
 \(M=e^{\widetilde A}\).
 \end{itemize}
 
-Both corrections are natural. Polar correction is the Euclidean nearest-unitary projection of
-the operator and is therefore optimal for many downstream uses. Projection of the generator
-has two compensations: it avoids the \(O(d^3)\) matrix logarithm and the \(O(d^3)\) singular
-value decomposition, and it preserves sparsity when \(\widetilde A\) is sparse, allowing
-matrix-free evaluation of \(e^Kv\). The two corrections therefore trade different resources;
-\cref{prop:polar-cert} shows that they yield the \emph{same form} of a posteriori guarantee,
-so the choice between them is a question of cost and structure, not of rigor.
+Both corrections are natural. Polar correction is the Euclidean nearest-unitary
+projection of the operator and is therefore optimal for many downstream uses. Projection
+of the generator has two compensations: it avoids the \(O(d^3)\) matrix logarithm and the
+\(O(d^3)\) singular value decomposition, and it preserves sparsity when \(\widetilde A\)
+is sparse, allowing matrix-free evaluation of \(e^Kv\). The two corrections therefore
+trade different resources; \cref{prop:polar-cert} shows that they yield the \emph{same
+form} of a posteriori guarantee, so the choice between them is a question of cost and
+structure, not of rigor.
 
-\paragraph{Positioning relative to polar.} The polar factor \(Q\) of \(M=e^{\widetilde A}\)
-satisfies \(\norm{M-Q}_2=\max_j|\sigma_j(M)-1|\). If \(M=e^{K+S}\), then
-\(\sigma_j(M)\in[e^{-\norm{S}_2},e^{\norm{S}_2}]\), so
+\paragraph{Positioning relative to polar.} The polar factor \(Q\) of
+\(M=e^{\widetilde A}\) satisfies \(\norm{M-Q}_2=\max_j|\sigma_j(M)-1|\). If
+\(M=e^{K+S}\), then \(\sigma_j(M)\in[e^{-\norm{S}_2},e^{\norm{S}_2}]\), so
 \(\norm{M-Q}_2\le e^{\norm{S}_2}-1\) and
 \begin{equation}\label{eq:polar-preview}
 \norm{Q-U_\star}_2\le(e^{\norm{S}_2}-1)+\norm{M-U_\star}_2.
 \end{equation}
 This has the same form as the certificate for the projected exponential, so the two
-corrections differ in cost and in structure, not in the guarantee. If \(\widetilde A\) is
-available, PEGE needs neither the \(O(d^3)\) matrix logarithm nor the \(O(d^3)\) SVD, and
-\(K\) is sparse whenever \(\widetilde A\) is sparse, which allows matrix-free evaluation of
-\(e^Kv\) (\cref{sec:matrix-free}). If only an operator is available and its logarithm is
-ill-conditioned, polar is the better choice. In the dense regime measured here, polar is
-\(1.4\)--\(2.7\) times faster than generator-mode PEGE (\cref{tab:E3}); no sparse benchmark
-is reported.
+corrections differ in cost and in structure, not in the guarantee. If \(\widetilde A\)
+is available, PEGE needs neither the \(O(d^3)\) matrix logarithm nor the \(O(d^3)\) SVD,
+and \(K\) is sparse whenever \(\widetilde A\) is sparse, which allows matrix-free
+evaluation of \(e^Kv\) (\cref{sec:matrix-free}). If only an operator is available and
+its logarithm is ill-conditioned, polar is the better choice. In the dense regime
+measured here, polar is \(1.4\)--\(2.7\) times faster than generator-mode PEGE
+(\cref{tab:E3}); a small-scale sparse demonstration (\cref{tab:E6}) shows that sparse
+\texttt{expm\_multiply} reaches a time crossover around \(d=128\).
 
-\paragraph{Scope.} Standard Trotter products are products of unitary factors and therefore
-exactly unitary; standard Magnus truncations for Hermitian \(H(t)\) are commutators of
-anti-Hermitian generators and therefore anti-Hermitian. Neither produces a non-anti-Hermitian
-generator by itself. The motivating cases are: (i) MPFs \(U_{2,m}\) with \(m>1\), whose
-unitarity defect is \(O(t^{2m+2})\) for the construction of \cite[Thm.~6]{Watkins2024}; the
-operator-error bound is a theorem for time-independent Hamiltonians and a conjecture for
-time-dependent ones; (ii) effective generators from reconstructions; (iii) perturbed estimates
-\(\widetilde A=A_\star+E\) with \(E\) arbitrary.
+\paragraph{Scope.} Standard Trotter products are products of unitary factors and
+therefore exactly unitary; standard Magnus truncations for Hermitian \(H(t)\) are
+commutators of anti-Hermitian generators and therefore anti-Hermitian. Neither produces
+a non-anti-Hermitian generator by itself. The motivating cases are: (i) MPFs \(U_{2,m}\)
+with \(m>1\), whose unitarity defect is \(O(t^{2m+2})\) for the construction of
+\cite[Thm.~6]{Watkins2024}; the operator-error bound is a theorem for time-independent
+Hamiltonians and a conjecture for time-dependent ones; (ii) effective generators from
+reconstructions; (iii) perturbed estimates \(\widetilde A=A_\star+E\) with \(E\)
+arbitrary.
 
-\paragraph{Contributions.} The paper's contributions are analytical and structural rather
-than algorithmic: we do not propose a new method to compute \(e^A\). Instead:
+\paragraph{Contributions.} The paper's contributions are analytical and structural
+rather than algorithmic: we do not propose a new method to compute \(e^A\). Instead:
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
 \item a forward-error lemma that converts a backward-error bound for the exponentiation
 scheme into a forward bound (\cref{lem:fwd}), and the assumption under which it applies
@@ -181,71 +194,74 @@ scheme into a forward bound (\cref{lem:fwd}), and the assumption under which it 
 \item a checkable spectral-path condition with an explicit \(L_{\log}\)
 (\cref{prop:Llog-checkable}) and its application to multi-product formulas
 (\cref{prop:mpf-quant});
-\item a computational certificate with separate structural, input, and exponentiation terms
-(\cref{thm:cert-computational}), including a bound on the unitarity defect of the computed
-output that contains no structural term;
-\item a polar-factor certificate of the same form (\cref{prop:polar-cert}), formalizing the
-equivalence of the two correction strategies in the sense of guarantees;
+\item a computational certificate with separate structural, input, and exponentiation
+terms (\cref{thm:cert-computational}), including a bound on the unitarity defect of the
+computed output that contains no structural term;
+\item a polar-factor certificate of the same form (\cref{prop:polar-cert}), formalizing
+the equivalence of the two correction strategies in the sense of guarantees;
 \item a matrix-free extension for the case where only \(Kv\) and \(Sv\) are accessible
 (\cref{prop:matrix-free-cert});
-\item a numerical protocol with five families of generators (E1--E5) and a priori input
-bounds, making the certificate genuinely a posteriori in the technical sense.
+\item a numerical protocol with five families of generators (E1--E5, archived in
+release \texttt{v1.0.1}) plus a supplementary sparse demonstration (E6), with a priori
+input bounds, making the certificate genuinely a posteriori in the technical sense.
 \end{enumerate}
 
 %====================================================
 \section{Related work}\label{sec:related}
 %====================================================
 
-\paragraph{Matrix exponential computation.} Higham \cite{Higham2005,Higham2008} established
-the backward-error analysis of scaling and squaring with Pad\'e approximants; Al-Mohy and
-Higham \cite{AlMohyHigham2009} refined parameter selection. Blanes, Kopylov and
-Seydao\u{g}lu \cite{Blanes2025} showed that the diagonal Pad\'e approximant preserves
-Lie-group structure. These methods take an anti-Hermitian generator as input; we treat
-generators that are not anti-Hermitian.
+\paragraph{Matrix exponential computation.} Higham \cite{Higham2005,Higham2008}
+established the backward-error analysis of scaling and squaring with Pad\'e
+approximants; Al-Mohy and Higham \cite{AlMohyHigham2009} refined parameter selection.
+Blanes, Kopylov and Seydao\u{g}lu \cite{Blanes2025} showed that the diagonal Pad\'e
+approximant preserves Lie-group structure. These methods take an anti-Hermitian
+generator as input; we treat generators that are not anti-Hermitian.
 
 \paragraph{Specialized methods for skew-Hermitian inputs.} Bader, Blanes, Casas and
 Seydao\u{g}lu \cite{Bader2022} developed Chebyshev-based algorithms for skew-Hermitian
-matrices. Those algorithms assume an anti-Hermitian input; our certificates apply to their
-output.
+matrices. Those algorithms assume an anti-Hermitian input; our certificates apply to
+their output.
 
 \paragraph{Effective generators and multi-product formulas.} Multi-product formulas
-originate in the linear-combination-of-unitaries construction \cite{ChildsWiebe2012}; the
-discrete-clock construction \cite{Watkins2024} gives order-\(2m\) MPFs with explicitly listed
-coefficients, and \cite{LowKliuchnikovWiebe2019} analyzes their conditioning. Watkins et al.\
-established that \(U_{2,m}\) is not generally unitary for \(m>1\), with defect of order
-\(O(t^{2m+2})\) in the time-independent regime (\cite[Thm.~6]{Watkins2024}); their
-operator-error bound is a theorem in the time-independent regime and a stated conjecture in
-the time-dependent regime (\cite[Conjecture~1]{Watkins2024}). Zhuk, Robertson and Bravyi
-\cite{Zhuk2024} developed dynamic multi-product formulas and provided Trotter error bounds
-that supply \(\eps_{\rm input}\) in the dynamic case.
+originate in the linear-combination-of-unitaries construction \cite{ChildsWiebe2012};
+the discrete-clock construction \cite{Watkins2024} gives order-\(2m\) MPFs with
+explicitly listed coefficients, and \cite{LowKliuchnikovWiebe2019} analyzes their
+conditioning. Watkins et al.\ established that \(U_{2,m}\) is not generally unitary for
+\(m>1\), with defect of order \(O(t^{2m+2})\) in the time-independent regime
+(\cite[Thm.~6]{Watkins2024}); their operator-error bound is a theorem in the
+time-independent regime and a stated conjecture in the time-dependent regime
+(\cite[Conjecture~1]{Watkins2024}). Zhuk, Robertson and Bravyi \cite{Zhuk2024}
+developed dynamic multi-product formulas and provided Trotter error bounds that supply
+\(\eps_{\rm input}\) in the dynamic case.
 
-\paragraph{Matrix logarithm conditioning.} The Fr\'echet derivative of the matrix logarithm
-and its use in condition estimation are standard tools
-\cite{KenneyLaub1989,AlMohyHighamRelton2013,Higham2008}. \Cref{thm:log-perturbation} is a
-direct application; the contributions here are (i) restriction to the segment, (ii)
+\paragraph{Matrix logarithm conditioning.} The Fr\'echet derivative of the matrix
+logarithm and its use in condition estimation are standard tools
+\cite{KenneyLaub1989,AlMohyHighamRelton2013,Higham2008}. \Cref{thm:log-perturbation}
+is a direct application; the contributions here are (i) restriction to the segment, (ii)
 \(L_{\log}\) as the supremum, and (iii) the checkable bound of
 \cref{prop:Llog-checkable}, which makes \cref{prop:mpf-quant} non-circular.
 
-\paragraph{Polar decomposition.} The polar factor is the nearest unitary matrix in Frobenius
-norm \cite{Higham1986,Higham2008}. We restate it in \cref{prop:polar-nearest} and add the
-polar-side certificate in \cref{prop:polar-cert}.
+\paragraph{Polar decomposition.} The polar factor is the nearest unitary matrix in
+Frobenius norm \cite{Higham1986,Higham2008}. We restate it in
+\cref{prop:polar-nearest} and add the polar-side certificate in
+\cref{prop:polar-cert}.
 
-\paragraph{What this paper adds.} To our knowledge, none of the above works separates the
-structural, input-approximation, and numerical-exponentiation error sources into an a
-posteriori certificate with a priori computable bounds for the \emph{computed output}. The
-framework also gives a polar-side certificate, so that both corrections are compared under the
-same guarantee. It does not compute \(e^A\) by a new method; it wraps any structure-preserving
-exponentiation routine with an error analysis. Theorem numbers from \cite{Watkins2024} cited
-here (Thm.~3 for the operator-error bound, Thm.~6 for the unitarity-defect bound,
-Conjecture~1 for the time-dependent regime) are taken from the published version; readers
-should consult the source for the exact hypotheses.
+\paragraph{What this paper adds.} To our knowledge, none of the above works separates
+the structural, input-approximation, and numerical-exponentiation error sources into an
+a posteriori certificate with a priori computable bounds for the \emph{computed output}.
+The framework also gives a polar-side certificate, so that both corrections are compared
+under the same guarantee. It does not compute \(e^A\) by a new method; it wraps any
+structure-preserving exponentiation routine with an error analysis. Theorem numbers from
+\cite{Watkins2024} cited here (Thm.~3 for the operator-error bound, Thm.~6 for the
+unitarity-defect bound, Conjecture~1 for the time-dependent regime) are taken from the
+published version; readers should consult the source for the exact hypotheses.
 
 %====================================================
 \section{Mathematical preliminaries}\label{sec:prelim}
 %====================================================
 
-For \(A\in\C^{d\times d}\), \(e^A\) converges absolutely. If \(A^\dagger=-A\), \(e^A\) is
-unitary. If \(A,B\) are anti-Hermitian, \(\norm{e^A-e^B}_2\le\norm{A-B}_2\)
+For \(A\in\C^{d\times d}\), \(e^A\) converges absolutely. If \(A^\dagger=-A\), \(e^A\)
+is unitary. If \(A,B\) are anti-Hermitian, \(\norm{e^A-e^B}_2\le\norm{A-B}_2\)
 (\cref{thm:stability}). Throughout, \(\norm{\cdot}_2\) is the spectral norm,
 \(\norm{\cdot}_F\) the Frobenius norm, \(\Pminus(A)=(A-A^\dagger)/2\),
 \(\Pplus(A)=(A+A^\dagger)/2\), and \(\mu_2(A)=\lambda_{\max}((A+A^\dagger)/2)\).
@@ -254,8 +270,9 @@ unitary. If \(A,B\) are anti-Hermitian, \(\norm{e^A-e^B}_2\le\norm{A-B}_2\)
 For \(A\in\C^{d\times d}\) and \(t\ge0\), \(\norm{e^{tA}}_2\le e^{t\mu_2(A)}\).
 \end{lemma}
 \begin{proof}
-Let \(x(t)=e^{tA}x_0\). Then \(\frac{d}{dt}\norm{x}_2^2=2\operatorname{Re}\,x^\dagger Ax
-=2x^\dagger\Pplus(A)x\le 2\mu_2(A)\norm{x}_2^2\), so
+Let \(x(t)=e^{tA}x_0\). Then
+\(\frac{d}{dt}\norm{x}_2^2=2\operatorname{Re}\,x^\dagger Ax=2x^\dagger\Pplus(A)x
+\le 2\mu_2(A)\norm{x}_2^2\), so
 \(\norm{x(t)}_2^2\le e^{2t\mu_2(A)}\norm{x_0}_2^2\) by Gr\"onwall. Since \(x_0\) is
 arbitrary, the claim follows.
 \end{proof}
@@ -269,9 +286,9 @@ For arbitrary \(\widetilde A\in\C^{d\times d}\), set
 K=\Pminus(\widetilde A)=\frac{\widetilde A-\widetilde A^\dagger}{2},\quad
 S=\Pplus(\widetilde A)=\frac{\widetilde A+\widetilde A^\dagger}{2}.
 \end{equation}
-Then \(K^\dagger=-K\), \(S^\dagger=S\), \(\widetilde A=K+S\). Under the real inner product
-\((X,Y)_\R=\operatorname{Re}\Tr(X^\dagger Y)\), the Hermitian and anti-Hermitian subspaces
-are orthogonal.
+Then \(K^\dagger=-K\), \(S^\dagger=S\), \(\widetilde A=K+S\). Under the real inner
+product \((X,Y)_\R=\operatorname{Re}\Tr(X^\dagger Y)\), the Hermitian and
+anti-Hermitian subspaces are orthogonal.
 
 \begin{theorem}[Frobenius-orthogonal projection]\label{thm:projection}
 \(K=\Pminus(\widetilde A)\) is the unique closest anti-Hermitian matrix to
@@ -282,8 +299,8 @@ are orthogonal.
 \begin{proof}
 For \(X=X^\dagger\), \(Y=-Y^\dagger\):
 \(\overline{\Tr(XY)}=\Tr(Y^\dagger X^\dagger)=-\Tr(YX)=-\Tr(XY)\), so
-\(\operatorname{Re}\Tr(X^\dagger Y)=0\). Orthogonality gives the Pythagorean identity and
-nonexpansiveness.
+\(\operatorname{Re}\Tr(X^\dagger Y)=0\). Orthogonality gives the Pythagorean identity
+and nonexpansiveness.
 \end{proof}
 
 \begin{theorem}[Stability for anti-Hermitian generators]\label{thm:stability}
@@ -333,28 +350,54 @@ Integrating gives \(e^{\norm{\Delta}_2}-1\).
 
 \begin{assumption}[Backward error of the exponentiation scheme]\label{ass:eta}
 For an anti-Hermitian input \(K\), the scheme \(\mathcal E\) returns
-\(\widehat U=e^{K+\Delta}\) with \(\norm{\Delta}_2\le\eta\), where \(\eta\ge0\) is a known
-number. By \cref{lem:fwd}, \(\norm{\widehat U-e^K}_2\le e^{\eta}-1=:\eps_{\exp}\).
+\(\widehat U=e^{K+\Delta}\) with \(\norm{\Delta}_2\le\eta\), where \(\eta\ge0\) is a
+known number. By \cref{lem:fwd}, \(\norm{\widehat U-e^K}_2\le e^{\eta}-1
+=:\eps_{\exp}\).
 \end{assumption}
+
+\begin{remark}[Obtaining \(\eta\) in practice]\label{rem:eta-practice}
+\Cref{ass:eta} is a hypothesis, not a theorem. Four routes are available to supply
+\(\eta\) for a specific implementation:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Backward-error analysis of the algorithm.} Al-Mohy and Higham
+\cite[Sec.~3]{AlMohyHigham2009} give the Pad\'e degree thresholds \(\theta_m\) and the
+truncation backward-error bound; the truncation term is covered.
+\item \emph{Interval-arithmetic validation.} A verified implementation of the scaling
+and squaring scheme encloses the error in the computed \(e^K\) with a rigorous
+remainder; this covers the rounding errors that the analysis of (a) does not.
+\item \emph{Empirical calibration.} For a given implementation and class of inputs,
+measure the maximum of \(\norm{\widehat U-e^K}_2\) against a high-precision reference
+(50+ digits) over a representative sample, and set \(\eta\) at or above the largest
+observed value. This is what we do in \cref{sec:numerical} with the heuristic
+\(\eta=u(s+1)\); it is not a theorem but is checked a posteriori.
+\item \emph{A priori theorem.} If a published backward-error bound for the specific
+implementation is available, it can be used directly. For \texttt{scipy.linalg.expm}
+this is not currently the case for the full scheme including rounding errors.
+\end{enumerate}
+The certificate is conditional on the chosen route; we recommend combining (a) and (c)
+for a posteriori verification, with (b) used whenever a verified implementation is
+available.
+\end{remark}
 
 \begin{remark}[The value of \(\eta\) for scaling and squaring]\label{rem:pade-vs-expm}
 The algorithm of Al-Mohy and Higham \cite{AlMohyHigham2009}, implemented by
-\texttt{scipy.linalg.expm}, chooses a Pad\'e degree \(m\in\{3,5,7,9,13\}\) and a number of
-squarings \(s\) so that the truncation backward error of the Pad\'e approximant stays below
-the unit roundoff \(u\) in a relative sense; the published thresholds \(\theta_m\) and the
-backward-error bound are in \cite[Sec.~3]{AlMohyHigham2009}. That analysis does not cover
-the rounding errors of the squarings and of the Pad\'e solve, and published bounds for them
-depend on \(d\) and on conditioning. The experiments of \cref{sec:numerical} therefore use
-the heuristic value \(\eta=u\,(s+1)\) with \(u=2^{-53}\),
-\(s=\max(0,\lceil\log_2(\norm{K}_2/\theta_{13})\rceil)\), and \(\theta_{13}\approx5.37\).
-This value is not a theorem. It is checked against the error measured with a 50-digit
-reference (\cref{sec:numerical}); the measured values
+\texttt{scipy.linalg.expm}, chooses a Pad\'e degree \(m\in\{3,5,7,9,13\}\) and a number
+of squarings \(s\) so that the truncation backward error of the Pad\'e approximant stays
+below the unit roundoff \(u\) in a relative sense; the published thresholds \(\theta_m\)
+and the backward-error bound are in \cite[Sec.~3]{AlMohyHigham2009}. That analysis does
+not cover the rounding errors of the squarings and of the Pad\'e solve, and published
+bounds for them depend on \(d\) and on conditioning. The experiments of
+\cref{sec:numerical} therefore use the heuristic value \(\eta=u\,(s+1)\) with
+\(u=2^{-53}\), \(s=\max(0,\lceil\log_2(\norm{K}_2/\theta_{13})\rceil)\), and
+\(\theta_{13}\approx5.37\). This value is not a theorem. It is checked against the
+error measured with a 50-digit reference (\cref{sec:numerical}); the measured values
 \(3.8\)--\(4.4\times10^{-16}\) at \(d\le32\) are compatible with \(u(s+1)\) for \(s\ge1\)
-and slightly exceed it when \(s=0\), which suggests a modest additive constant. Because the
-resulting \(\eps_{\exp}\) is of order \(10^{-15}\) and the structural and input terms in
-\cref{tab:E1,tab:E4} are at least \(10^{-5}\), the conclusions of \cref{sec:numerical} do
-not depend on the exact value of \(\eta\); the certificate remains conditional on
-\cref{ass:eta}, and the reported coverage should be read under that assumption.
+and slightly exceed it when \(s=0\), which suggests a modest additive constant. Because
+the resulting \(\eps_{\exp}\) is of order \(10^{-15}\) and the structural and input
+terms in \cref{tab:E1,tab:E4} are at least \(10^{-5}\), the conclusions of
+\cref{sec:numerical} do not depend on the exact value of \(\eta\); the certificate
+remains conditional on \cref{ass:eta}, and the reported coverage should be read under
+that assumption.
 \end{remark}
 
 %====================================================
@@ -370,25 +413,27 @@ L_{\log}(X,Y)=\sup_{t\in[0,1]}\int_0^\infty\norm{(X(t)+sI)^{-1}}_2^2\,ds.
 Then \(\norm{\log X-\log Y}_F\le L_{\log}(X,Y)\norm{X-Y}_F\).
 \end{theorem}
 \begin{proof}
-\(D\log(X)[E]=\int_0^\infty(X+sI)^{-1}E(X+sI)^{-1}\,ds\) \cite{Higham2008}. Chain rule and
-\(\norm{ABC}_F\le\norm{A}_2\norm{B}_F\norm{C}_2\) give the bound. The supremum in
-\eqref{eq:Llog} is finite: put \(R=\max(\norm{X}_2,\norm{Y}_2)\); for \(s>R\) and all \(t\),
-\(\norm{(X(t)+sI)^{-1}}_2\le(s-R)^{-1}\), which is square-integrable at infinity uniformly
-in \(t\), while on \([0,R]\times[0,1]\) the resolvent norm is continuous because
-\(X(t)+sI\) is invertible for every \(s\ge0\) by the spectral-path hypothesis.
+\(D\log(X)[E]=\int_0^\infty(X+sI)^{-1}E(X+sI)^{-1}\,ds\) \cite{Higham2008}. Chain
+rule and \(\norm{ABC}_F\le\norm{A}_2\norm{B}_F\norm{C}_2\) give the bound. The
+supremum in \eqref{eq:Llog} is finite: put \(R=\max(\norm{X}_2,\norm{Y}_2)\); for
+\(s>R\) and all \(t\), \(\norm{(X(t)+sI)^{-1}}_2\le(s-R)^{-1}\), which is
+square-integrable at infinity uniformly in \(t\), while on \([0,R]\times[0,1]\) the
+resolvent norm is continuous because \(X(t)+sI\) is invertible for every \(s\ge0\) by
+the spectral-path hypothesis.
 \end{proof}
 
 \begin{remark}[Relation to prior work]\label{rem:prior}
-The Fr\'echet-derivative representation of the matrix logarithm and its use for conditioning
-are standard tools \cite{KenneyLaub1989,AlMohyHighamRelton2013,Higham2008}. The specific
-elements contributed here are: (i) the restriction to the \emph{segment}; (ii) \(L_{\log}\)
-as the supremum over the segment; (iii) the non-circular application in
+The Fr\'echet-derivative representation of the matrix logarithm and its use for
+conditioning are standard tools
+\cite{KenneyLaub1989,AlMohyHighamRelton2013,Higham2008}. The specific elements
+contributed here are: (i) the restriction to the \emph{segment}; (ii) \(L_{\log}\) as
+the supremum over the segment; (iii) the non-circular application in
 \cref{prop:mpf-quant}.
 \end{remark}
 
 \begin{proposition}[Checkable condition and explicit \(L_{\log}\) bound]\label{prop:Llog-checkable}
-Let \(Y\) be unitary with eigenvalues \(e^{i\theta_j}\), \(\theta_j\in(-\pi,\pi]\), with
-\(|\theta_j|\le\pi-\omega\) for some margin \(\omega\in(0,\pi]\). Set
+Let \(Y\) be unitary with eigenvalues \(e^{i\theta_j}\), \(\theta_j\in(-\pi,\pi]\),
+with \(|\theta_j|\le\pi-\omega\) for some margin \(\omega\in(0,\pi]\). Set
 \(\kappa=\sin(\omega/2)\). If \(r:=\norm{X-Y}_2<\kappa\), then
 \(\sigma(X(t))\cap(-\infty,0]=\varnothing\) for all \(t\in[0,1]\) and
 \(L_{\log}(X,Y)\le 1/[\kappa(\kappa-r)]\).
@@ -399,21 +444,22 @@ For \(s\ge0\) and \(\theta\in[-\pi+\omega,\pi-\omega]\),
 =(1+s)^2\sin^2(\omega/2)=(1+s)^2\kappa^2\), using \(4s\le(1+s)^2\) and
 \(\sin^2(\theta/2)\le\cos^2(\omega/2)\) for \(|\theta|\le\pi-\omega\). Since \(Y\) is
 normal, \(\sigma_{\min}(Y+sI)\ge(1+s)\kappa\). With \(\norm{\Delta_t}_2\le r<\kappa\),
-Weyl gives \(\sigma_{\min}(X(t)+sI)\ge(1+s)\kappa-r>0\), so \(X(t)+sI\) is invertible for
-every \(s\ge0\) and \(\norm{(X(t)+sI)^{-1}}_2\le((1+s)\kappa-r)^{-1}\). Integrating gives
-\(1/(\kappa(\kappa-r))\).
+Weyl gives \(\sigma_{\min}(X(t)+sI)\ge(1+s)\kappa-r>0\), so \(X(t)+sI\) is invertible
+for every \(s\ge0\) and \(\norm{(X(t)+sI)^{-1}}_2\le((1+s)\kappa-r)^{-1}\).
+Integrating gives \(1/(\kappa(\kappa-r))\).
 \end{proof}
 
 \begin{remark}[Normal vs.\ non-normal \(X(t)\); cost of estimates]\label{rem:Llog-size}
 For \(X=Y\) unitary with eigenvalues \(e^{i\theta_j}\),
-\(L_{\log}=\max_j|\theta_j|/\sin|\theta_j|\), which diverges as \(|\theta_j|\to\pi\). For
-\(X(t)\) non-normal, the bound \(1/[\kappa(\kappa-r)]\) remains valid (it does not assume
-normality of \(X(t)\), only of \(Y\)), but it is conservative; tighter estimates require the
-Fr\'echet-derivative norm via the algorithm of \cite{AlMohyHighamRelton2013}, and
-non-normality of the path is measured by the pseudospectra of \(X(t)\)
-\cite{TrefethenEmbree2005}. Quadrature estimates of \(L_{\log}\) on the other hand cost
-\(O(n_t n_q d^3)\) and carry an uncontrolled truncation error unless the tail of
-\(\norm{(X(t)+sI)^{-1}}_2^2\) is bounded a posteriori.
+\(L_{\log}=\max_j|\theta_j|/\sin|\theta_j|\), which diverges as \(|\theta_j|\to\pi\).
+For \(X(t)\) non-normal, the bound \(1/[\kappa(\kappa-r)]\) remains valid (it does not
+assume normality of \(X(t)\), only of \(Y\)), but it is conservative; tighter estimates
+require the Fr\'echet-derivative norm via the algorithm of
+\cite{AlMohyHighamRelton2013}, and non-normality of the path is measured by the
+pseudospectra of \(X(t)\) \cite{TrefethenEmbree2005}. Quadrature estimates of
+\(L_{\log}\) on the other hand cost \(O(n_t n_q d^3)\) and carry an uncontrolled
+truncation error unless the tail of \(\norm{(X(t)+sI)^{-1}}_2^2\) is bounded a
+posteriori.
 \end{remark}
 
 \begin{proposition}[Multi-product structural regime]\label{prop:mpf-quant}
@@ -421,13 +467,14 @@ Let \(U_{2,m}\) be nonsingular and \(U_\star\) unitary with spectrum avoiding \(
 Suppose the segment \(X(t)=U_\star+t(U_{2,m}-U_\star)\) satisfies the hypothesis of
 \cref{prop:Llog-checkable} with margin \(\omega>0\) and
 \(r=\norm{U_{2,m}-U_\star}_2<\sin(\omega/2)\). Then
-\(\mathcal C=\norm{\Pplus(\log U_{2,m})}_F\le L_{\log}(U_{2,m},U_\star)\norm{U_{2,m}-U_\star}_F\),
-with \(L_{\log}\) bounded by \cref{prop:Llog-checkable}.
+\(\mathcal C=\norm{\Pplus(\log U_{2,m})}_F\le L_{\log}(U_{2,m},U_\star)
+\norm{U_{2,m}-U_\star}_F\), with \(L_{\log}\) bounded by
+\cref{prop:Llog-checkable}.
 \end{proposition}
 \begin{proof}
-\(U_\star\) unitary with spectrum avoiding \(-1\) gives \(\Pplus(\log U_\star)=0\). Then
-\(\mathcal C\le\norm{\log U_{2,m}-\log U_\star}_F\). Apply \cref{thm:log-perturbation} and
-\cref{prop:Llog-checkable}.
+\(U_\star\) unitary with spectrum avoiding \(-1\) gives \(\Pplus(\log U_\star)=0\).
+Then \(\mathcal C\le\norm{\log U_{2,m}-\log U_\star}_F\). Apply
+\cref{thm:log-perturbation} and \cref{prop:Llog-checkable}.
 \end{proof}
 
 \begin{remark}[Status of the input bound for MPFs]\label{rem:mpf-input-status}
@@ -435,29 +482,30 @@ with \(L_{\log}\) bounded by \cref{prop:Llog-checkable}.
 \(\norm{U_{2,m}-U_\star}_F\), not on the unitarity defect. For time-independent
 Hamiltonians, MPFs of order \(2m\) provide such a bound through their order conditions
 (\cite[Thm.~3]{Watkins2024}); dynamic multi-product error bounds are available in
-\cite{Zhuk2024}. For time-dependent Hamiltonians, the order-\(2m\) approximation is stated
-as a conjecture in \cite[Conjecture~1]{Watkins2024}; \cref{prop:mpf-quant} inherits that
-status verbatim in that regime.
+\cite{Zhuk2024}. For time-dependent Hamiltonians, the order-\(2m\) approximation is
+stated as a conjecture in \cite[Conjecture~1]{Watkins2024}; \cref{prop:mpf-quant}
+inherits that status verbatim in that regime.
 \end{remark}
 
 \begin{remark}[Interpretation and slack]\label{rem:mpf-significance}
-\Cref{prop:mpf-quant} gives an \emph{upper} bound: it controls the Hermitian component of the
-effective generator through the sensitivity of the matrix logarithm along the spectral path,
-and does not assert saturation. Two MPFs with similar \(\norm{U_{2,m}-U_\star}\) can have
-different \(\mathcal C\) if their spectra have different distances from the branch cut. The
-slack is measured in experiment E2 of \cref{sec:numerical}: across the checkable
-configurations, the ratio \(\mathcal C/(L_{\log}\eps_{\rm MPF})\), using the \emph{checkable
-bound} \(L_{\log}\le1/[\kappa(\kappa-r)]\), ranges from \(1.2\times10^{-2}\) to
+\Cref{prop:mpf-quant} gives an \emph{upper} bound: it controls the Hermitian component
+of the effective generator through the sensitivity of the matrix logarithm along the
+spectral path, and does not assert saturation. Two MPFs with similar
+\(\norm{U_{2,m}-U_\star}\) can have different \(\mathcal C\) if their spectra have
+different distances from the branch cut. The slack is measured in experiment E2 of
+\cref{sec:numerical}: across the checkable configurations, the ratio
+\(\mathcal C/(L_{\log}\eps_{\rm MPF})\), using the \emph{checkable bound}
+\(L_{\log}\le1/[\kappa(\kappa-r)]\), ranges from \(1.2\times10^{-2}\) to
 \(2.9\times10^{-1}\) for the configurations shown in \cref{tab:E2}. The ratio would be
-smaller if the actual \(L_{\log}\) were used instead of its bound, so the slack reported is
-an upper estimate of the true conservatism. The result is a conditional quantitative
+smaller if the actual \(L_{\log}\) were used instead of its bound, so the slack reported
+is an upper estimate of the true conservatism. The result is a conditional quantitative
 relation, not a universal order.
 \end{remark}
 
 \begin{remark}[Limitation: branch crossing]\label{rem:branch-crossing}
 If the spectral path crosses \((-\infty,0]\), \cref{thm:log-perturbation} and
-\cref{prop:mpf-quant} do not apply. Either choose a different branch by shifting, or use the
-\emph{generator mode} of PEGE.
+\cref{prop:mpf-quant} do not apply. Either choose a different branch by shifting, or
+use the \emph{generator mode} of PEGE.
 \end{remark}
 
 %====================================================
@@ -468,17 +516,18 @@ The diagonal Pad\'e approximant \(r_m(z)=p_m(z)/p_m(-z)\) satisfies
 \(r_m(z)=e^z+O(z^{2m+1})\).
 
 \begin{theorem}[Pad\'e unitarity]\label{thm:pade}
-Let \(A^\dagger=-A\), let \(N\ge1\) be an integer, and suppose \(p_m(-A/N)\) is invertible.
-Then \(r_m(A/N)\) and \([r_m(A/N)]^N\) are unitary. (The case \(N=1\) is the statement for
-\(r_m(A)\).)
+Let \(A^\dagger=-A\), let \(N\ge1\) be an integer, and suppose \(p_m(-A/N)\) is
+invertible. Then \(r_m(A/N)\) and \([r_m(A/N)]^N\) are unitary. (The case \(N=1\) is
+the statement for \(r_m(A)\).)
 \end{theorem}
 \begin{proof}
 Put \(B=A/N\), so \(B^\dagger=-B\). The coefficients of \(p_m\) are real, hence
-\(p_m(B)^\dagger=p_m(B^\dagger)=p_m(-B)\). Then \(p_m(B)=p_m(-B)^\dagger\) is invertible,
-and \(r_m(B)=p_m(-B)^{-1}p_m(B)\) because the factors commute. Taking adjoints gives
-\(r_m(B)^\dagger=p_m(B)^{-1\,\dagger}\,p_m(B)^\dagger\) with
+\(p_m(B)^\dagger=p_m(B^\dagger)=p_m(-B)\). Then \(p_m(B)=p_m(-B)^\dagger\) is
+invertible, and \(r_m(B)=p_m(-B)^{-1}p_m(B)\) because the factors commute. Taking
+adjoints gives \(r_m(B)^\dagger=p_m(B)^{-1\,\dagger}\,p_m(B)^\dagger\) with
 \(p_m(-B)^{-1\,\dagger}=p_m(B)^{-1}\), that is,
-\(r_m(B)^\dagger=p_m(B)^{-1}p_m(-B)=r_m(B)^{-1}\). A power of a unitary matrix is unitary.
+\(r_m(B)^\dagger=p_m(B)^{-1}p_m(-B)=r_m(B)^{-1}\). A power of a unitary matrix is
+unitary.
 \end{proof}
 
 \begin{theorem}[Pad\'e approximation error]\label{thm:pade-error}
@@ -501,41 +550,99 @@ unitary, so \(\norm{X^N-Y^N}_2\le N\norm{X-Y}_2\) applies. Unitarity follows fro
 Two facts make \(\delta_m\) computable. First, \(p_m(-iy)=\overline{p_m(iy)}\) for real
 \(y\), so \(r_m(iy)\) has unit modulus (\cref{thm:pade}) and
 \(|e^{iy}-r_m(iy)|=2|\sin(\Delta\phi(y)/2)|\) with \(\Delta\phi\) the argument error;
-hence \(\delta_m(\rho)\le2\). Second, \(e^{iy}p_m(-iy)-p_m(iy)\) is an entire function of
-\(y\) whose Taylor series starts at order \(2m+1\); interval arithmetic with a rigorous
-remainder over \(|y|\le\rho\) gives an enclosure of \(\delta_m\), provided \(p_m(-iy)\) has
-no zero there. For calibration, evaluating \(r_m(iy)\) and \(e^{iy}\) in 40-digit arithmetic
-on a grid of \(801\) points of \([0,\rho]\) gives \(\delta_3(1)\approx9.5\times10^{-6}\),
-\(\delta_3(2)\approx1.1\times10^{-3}\), \(\delta_7(1)\approx2.2\times10^{-16}\), and
-\(\delta_7(2)\approx6.8\times10^{-12}\). These are grid maxima, not enclosures. For the
-degrees used in scaling and squaring, \(\delta_m\) is negligible relative to rounding
-except at small \(m\) or large \(\rho\).
+hence \(\delta_m(\rho)\le2\). Second, \(e^{iy}p_m(-iy)-p_m(iy)\) is an entire function
+of \(y\) whose Taylor series starts at order \(2m+1\); interval arithmetic with a
+rigorous remainder over \(|y|\le\rho\) gives an enclosure of \(\delta_m\), provided
+\(p_m(-iy)\) has no zero there. For calibration, evaluating \(r_m(iy)\) and \(e^{iy}\)
+in 40-digit arithmetic on a grid of \(801\) points of \([0,\rho]\) gives
+\(\delta_3(1)\approx9.5\times10^{-6}\), \(\delta_3(2)\approx1.1\times10^{-3}\),
+\(\delta_7(1)\approx2.2\times10^{-16}\), and \(\delta_7(2)\approx6.8\times10^{-12}\).
+These are grid maxima, not enclosures. For the degrees used in scaling and squaring,
+\(\delta_m\) is negligible relative to rounding except at small \(m\) or large \(\rho\).
 \end{remark}
 
 \begin{remark}[Roles of \(\delta_m\) and the executed exponentiation]\label{rem:pade-round}
 \Cref{eq:pade-error-bound} is a statement about the exact Pad\'e approximant. The
-\texttt{expm} routines actually executed (e.g., \texttt{scipy.linalg.expm}, which implements
-\cite{AlMohyHigham2009}) select degree and scaling parameters by norm criteria rather than
-fixing \([r_m(K/N)]^N\) with \(N=2^s\), so the theorem describes the idealized schema. The
-bridge is \cref{lem:fwd}: if the executed routine returns \(\widehat U=e^{K+\Delta}\) with
-\(\norm{\Delta}_2\le\eta\), then \(\eps_{\exp}\le e^{\eta}-1\). In floating point, the
-unitarity residual measured on \(\widehat U\) is a \emph{diagnostic}, not a proof that
-\(\eta=0\).
+\texttt{expm} routines actually executed (e.g., \texttt{scipy.linalg.expm}, which
+implements \cite{AlMohyHigham2009}) select degree and scaling parameters by norm
+criteria rather than fixing \([r_m(K/N)]^N\) with \(N=2^s\), so the theorem describes
+the idealized schema. The bridge is \cref{lem:fwd}: if the executed routine returns
+\(\widehat U=e^{K+\Delta}\) with \(\norm{\Delta}_2\le\eta\), then
+\(\eps_{\exp}\le e^{\eta}-1\). In floating point, the unitarity residual measured on
+\(\widehat U\) is a \emph{diagnostic}, not a proof that \(\eta=0\).
 \end{remark}
 
 %====================================================
 \section{Computational certification}\label{sec:certification}
 %====================================================
 
-Let \(A_\star^\dagger=-A_\star\), \(U_\star=e^{A_\star}\), \(\widetilde A=K+S\) with
-\(U_{\rm approx}=e^{\widetilde A}\), and \(\widehat U=\mathcal E(K)\) the computed output of
-a scheme \(\mathcal E\) that satisfies \cref{ass:eta} with backward error \(\eta\), so
+Let \(A_\star^\dagger=-A_\star\), \(U_\star=e^{A_\star}\),
+\(\widetilde A=K+S\) with \(U_{\rm approx}=e^{\widetilde A}\), and
+\(\widehat U=\mathcal E(K)\) the computed output of a scheme \(\mathcal E\) that
+satisfies \cref{ass:eta} with backward error \(\eta\), so
 \(\norm{\widehat U-e^K}_2\le e^{\eta}-1\) by \cref{lem:fwd}. Define
 \(\eps_{\exp}=e^{\eta}-1\).
 
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=8mm and 12mm,
+  every node/.style={font=\small},
+  box/.style={draw, rounded corners=2pt, minimum height=8mm, inner sep=4pt, align=center},
+  certbox/.style={box, draw=blue!60!black, fill=blue!5, thick, minimum width=9cm},
+  extbox/.style={box, draw=gray!70, dashed, minimum height=8mm, font=\footnotesize},
+  arr/.style={-{Latex[length=2mm]}, thick},
+  extarr/.style={-{Latex[length=1.8mm]}, dashed, draw=gray!70, thick},
+  lbl/.style={font=\footnotesize}
+]
+% Top row: main data flow
+\node[box] (Atilde) {$\widetilde A$};
+\node[box, right=of Atilde] (K) {$K=\mathcal P_-(\widetilde A)$};
+\node[box, right=of K] (Uhat) {$\widehat U=\mathcal E(K)$};
+\node[box, right=of Uhat] (Ustar) {$U_\star=e^{A_\star}$};
+
+\draw[arr] (Atilde) -- (K);
+\draw[arr] (K) -- (Uhat);
+\draw[arr] (Uhat) -- node[above, lbl]{$\le B_{\mathrm{total}}$} (Ustar);
+
+% Middle row: decomposition branch and external input
+\node[box, below=1.4cm of Atilde] (S) {$S=\mathcal P_+(\widetilde A)$};
+\node[extbox, below=1.4cm of Ustar] (eps_in) {$\eps_{\mathrm{input}}$};
+\node[above=4mm of eps_in, font=\scriptsize, text=gray!70] (ext_src) {external};
+
+\draw[arr] (Atilde) -- (S);
+\draw[extarr] (ext_src.south) -- (eps_in.north);
+
+% Total-bound hub
+\node[certbox, below=3.5cm of K, xshift=2.5cm]
+  (Btot) {$B_{\mathrm{total}}=(e^{\mathcal C}-1)+\eps_{\mathrm{input}}+\eps_{\exp}$};
+
+% Converging arrows with three distinct arrival points
+\draw[arr] (S.south) -- node[left, lbl]{$\mathcal C=\lVert S\rVert_F$}
+  ++(0,-0.6) -| ([xshift=-2.8cm]Btot.north);
+\draw[arr] (Uhat.south) -- node[pos=0.2, right, lbl]{$\eps_{\exp}$}
+  ++(0,-0.6) -| (Btot.north);
+\draw[arr] (eps_in.south) -- ++(0,-0.6) -| ([xshift=2.8cm]Btot.north);
+
+% Theorem annotation
+\node[below=3mm of Btot, font=\footnotesize, align=center]
+  {$\lVert \widehat U-U_\star\rVert_2\le B_{\mathrm{total}}$
+   \ (\cref{thm:cert-computational}(b))};
+\end{tikzpicture}
+\caption{Certificate chain for PEGE (generator mode). The decomposition
+\(\widetilde A=K+S\) separates the anti-Hermitian part (which is exponentiated by a
+structure-preserving scheme) from the Hermitian part (which supplies the structural
+bound \(e^{\mathcal C}-1\) with \(\mathcal C=\lVert S\rVert_F\)). The input bound
+\(\eps_{\mathrm{input}}\) is supplied independently from an external source (dashed
+box, not derived from the diagram); the exponentiation bound \(\eps_{\exp}\) rests
+on \cref{ass:eta}. The sum of the three terms bounds
+\(\lVert\widehat U-U_\star\rVert_2\) by \cref{thm:cert-computational}(b).}
+\label{fig:chain}
+\end{figure}
+
 \begin{theorem}[Computational certificate]\label{thm:cert-computational}
-Under the above notation, with \(\mathcal C=\norm{S}_F\), the following three statements
-hold independently.
+Under the above notation, with \(\mathcal C=\norm{S}_F\), the following three
+statements hold independently.
 \begin{enumerate}[label=(\alph*)]
 \item \textbf{Diagnostic of the input.}
 \(\norm{U_{\rm approx}^\dagger U_{\rm approx}-I}_2\le e^{2\mathcal C}-1\).
@@ -550,9 +657,22 @@ hold independently.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(a) is \cref{thm:defect}. For (b), triangle through \(e^K\) and \(e^{\widetilde A}\). For
-(c), write \(\widehat U=e^K+E\) with \(\norm{E}_2\le\eps_{\exp}\); since \(e^K\) is unitary,
-\(\widehat U^\dagger\widehat U-I=(e^K)^\dagger E+E^\dagger e^K+E^\dagger E\).
+(a) is \cref{thm:defect}. For (b), the triangle inequality through \(e^K\) and
+\(e^{\widetilde A}\) gives
+\[
+\norm{\widehat U-U_\star}_2
+\le \underbrace{\norm{\widehat U-e^K}_2}_{\le\,\eps_{\exp}\text{ by \cref{lem:fwd}}}
++ \underbrace{\norm{e^K-e^{\widetilde A}}_2}_{\le\,e^{\mathcal C}-1\text{ by \cref{thm:projection-exp}}}
++ \underbrace{\norm{e^{\widetilde A}-U_\star}_2}_{\le\,\eps_{\rm input}\text{ (external hypothesis)}}.
+\]
+Here the third term is not bounded inside the proof: it is the \emph{external input
+hypothesis} of the theorem, supplied independently from a perturbation analysis
+(\cref{lem:fwd}), an MPF order theorem, or a logarithm perturbation bound
+(\cref{prop:direct}); see \cref{rem:certificate-term}. Combining the three bounds
+yields \eqref{eq:cert-computational}. For (c), write \(\widehat U=e^K+E\) with
+\(\norm{E}_2\le\eps_{\exp}\); since \(e^K\) is unitary,
+\(\widehat U^\dagger\widehat U-I=(e^K)^\dagger E+E^\dagger e^K+E^\dagger E\), and the
+triangle inequality gives \eqref{eq:unit-computed}.
 \end{proof}
 
 \begin{remark}[Why \eqref{eq:unit-computed} has no structural term]\label{rem:no-struct-term}
@@ -562,52 +682,60 @@ Adding it to \eqref{eq:unit-computed} would double count the projection.
 \end{remark}
 
 \begin{remark}[\(\mathcal C=\norm{S}_F\) vs.\ \(\norm{S}_2\)]\label{rem:frob-vs-spec}
-The certificate uses \(\mathcal C=\norm{S}_F\), computable in \(O(d^2)\). The sharper bound
-\(\norm{e^{\widetilde A}-e^K}_2\le e^{\norm{S}_2}-1\) requires a certified upper bound on
-\(\norm{S}_2\): for moderate \(d\), exact computation is \(O(d^3)\); for large \(d\),
-Lanczos Ritz values \emph{underestimate} \(\lambda_{\max}\) and do not certify. In practice
-we use \(\norm{S}_F\) as the certified quantity and \(\norm{S}_2\) for the analysis.
+The certificate uses \(\mathcal C=\norm{S}_F\), computable in \(O(d^2)\). The sharper
+bound \(\norm{e^{\widetilde A}-e^K}_2\le e^{\norm{S}_2}-1\) requires a certified upper
+bound on \(\norm{S}_2\): for moderate \(d\), exact computation is \(O(d^3)\); for large
+\(d\), Lanczos Ritz values \emph{underestimate} \(\lambda_{\max}\) and do not certify.
+In practice we use \(\norm{S}_F\) as the certified quantity and \(\norm{S}_2\) for the
+analysis. Tables~\ref{tab:E1} and~\ref{tab:E3} report both: the column labelled
+\(c=\norm{S}_2\) is the spectral value of \(S\) used in the theoretical analysis, while
+the \(B_{\rm total}\) column evaluates the structural term using
+\(\mathcal C=\norm{S}_F\), consistent with \cref{thm:cert-computational}(b).
 \end{remark}
 
 \begin{remark}[On the term ``certificate'']\label{rem:certificate-term}
-The bound \eqref{eq:cert-computational} is a posteriori: it depends on \(\eps_{\rm input}\)
-supplied independently from the problem, and on \(\eps_{\exp}\), which rests on
-\cref{ass:eta}. It is a conditional bound, not a complete internal one, and its usefulness
-depends on the availability of \(\eps_{\rm input}\).
+The bound \eqref{eq:cert-computational} is a posteriori: it depends on
+\(\eps_{\rm input}\) supplied independently from the problem, and on \(\eps_{\exp}\),
+which rests on \cref{ass:eta}. It is a conditional bound, not a complete internal one,
+and its usefulness depends on the availability of \(\eps_{\rm input}\).
 \end{remark}
 
 \begin{proposition}[Direct bound in the generator-perturbation model]\label{prop:direct}
 Let \(A_\star\) be anti-Hermitian, \(\widetilde A=A_\star+\Delta\) with \(\Delta\)
-arbitrary, \(K=\Pminus(\widetilde A)\), and \(\norm{\widehat U-e^K}_2\le\eps_{\exp}\). Then
+arbitrary, \(K=\Pminus(\widetilde A)\), and \(\norm{\widehat U-e^K}_2\le\eps_{\exp}\).
+Then
 \[
-\norm{\widehat U-e^{A_\star}}_2\le\norm{\Pminus(\Delta)}_2+\eps_{\exp}\le\norm{\Delta}_2+\eps_{\exp}.
+\norm{\widehat U-e^{A_\star}}_2\le\norm{\Pminus(\Delta)}_2+\eps_{\exp}
+\le\norm{\Delta}_2+\eps_{\exp}.
 \]
 If in addition \(U_\star\) is unitary with spectrum avoiding \(-1\),
 \(A_\star=\log U_\star\), \(\widetilde A=\log U_{\rm approx}\), and the hypotheses of
 \cref{thm:log-perturbation} hold for \(X=U_{\rm approx}\), \(Y=U_\star\), then
 \[
-\norm{\widehat U-U_\star}_2\le L_{\log}(U_{\rm approx},U_\star)\,\norm{U_{\rm approx}-U_\star}_F+\eps_{\exp}.
+\norm{\widehat U-U_\star}_2\le L_{\log}(U_{\rm approx},U_\star)\,
+\norm{U_{\rm approx}-U_\star}_F+\eps_{\exp}.
 \]
 \end{proposition}
 \begin{proof}
 Since \(\Pminus(A_\star)=A_\star\), \(K-A_\star=\Pminus(\Delta)\).
-\Cref{thm:stability} gives \(\norm{e^K-e^{A_\star}}_2\le\norm{\Pminus(\Delta)}_2\), and
-\(\norm{\Pminus(\Delta)}_2\le\norm{\Delta}_2\) because
-\(\norm{\Delta^\dagger}_2=\norm{\Delta}_2\). The triangle inequality adds \(\eps_{\exp}\).
-In the logarithm case \(\Delta=\log U_{\rm approx}-\log U_\star\),
+\Cref{thm:stability} gives \(\norm{e^K-e^{A_\star}}_2\le\norm{\Pminus(\Delta)}_2\),
+and \(\norm{\Pminus(\Delta)}_2\le\norm{\Delta}_2\) because
+\(\norm{\Delta^\dagger}_2=\norm{\Delta}_2\). The triangle inequality adds
+\(\eps_{\exp}\). In the logarithm case \(\Delta=\log U_{\rm approx}-\log U_\star\),
 \(\norm{\Delta}_2\le\norm{\Delta}_F\), and \cref{thm:log-perturbation} bounds
 \(\norm{\Delta}_F\).
 \end{proof}
 
 \begin{remark}[Comparison with \cref{thm:cert-computational}(b)]\label{rem:direct}
-In the perturbation model of E1, \(\eps_{\rm input}=e^{\gam\norm{E}_2}-1\ge\gam\norm{E}_2\ge\norm{\Delta}_2\),
-and \eqref{eq:cert-computational} contains the extra term \(e^{\mathcal C}-1\ge0\). The
-bound of \cref{prop:direct} is therefore never larger in that model. The comparison does
-not extend to the logarithm case, where \eqref{eq:cert-computational} uses the computed
-\(\mathcal C\) instead of the a priori constant \(L_{\log}\). \Cref{prop:direct} has been
-checked numerically on the E1 family: over the \(240\) general-perturbation runs, the
-certificate of \cref{prop:direct} gives \(R_{\rm cert}^{\rm dir}\in[0.55,0.99]\), reflecting
-its tighter form and its heavier reliance on the exactness of \(\eta\).
+In the perturbation model of E1, \(\eps_{\rm input}=e^{\gam\norm{E}_2}-1\ge
+\gam\norm{E}_2\ge\norm{\Delta}_2\), and \eqref{eq:cert-computational} contains the
+extra term \(e^{\mathcal C}-1\ge0\). The bound of \cref{prop:direct} is therefore
+never larger in that model. The comparison does not extend to the logarithm case,
+where \eqref{eq:cert-computational} uses the computed \(\mathcal C\) instead of the a
+priori constant \(L_{\log}\). \Cref{prop:direct} has been checked numerically on the
+E1 family: over the \(240\) general-perturbation runs, the certificate of
+\cref{prop:direct} gives \(R_{\rm cert}^{\rm dir}\in[0.55,0.99]\), reflecting its
+tighter form and its heavier reliance on the exactness of \(\eta\).
 \end{remark}
 
 %====================================================
@@ -618,20 +746,22 @@ its tighter form and its heavier reliance on the exactness of \(\eta\).
 \caption{Projected Effective Generator Exponentiation (PEGE)}
 \label{alg:pege}
 \begin{algorithmic}[1]
-\Require \(\widetilde A\) (generator mode) or \(U_{\rm approx}\) (logarithm mode); scheme
-\(\mathcal E\) with backward error \(\eta\); tolerance \(\tau>0\); a priori
+\Require \(\widetilde A\) (generator mode) or \(U_{\rm approx}\) (logarithm mode);
+scheme \(\mathcal E\) with backward error \(\eta\); tolerance \(\tau>0\); a priori
 \(\eps_{\rm input}\).
 \Ensure \(\widehat U\), \(\mathcal C\), \(B_{\rm total}\), status.
 \If{logarithm mode}
-  \State check \cref{prop:Llog-checkable}: estimate \(\kappa\) from
-  \(\spec(U_{\rm approx})\) or from a unitary reference; if the margin is not certified,
+  \State check \cref{prop:Llog-checkable}: either (a) obtain \(\kappa\) from a
+  certified unitary reference \(Y=U_\star\), or (b) verify
+  \(\sigma(X(t))\cap(-\infty,0]=\varnothing\) directly on the segment
+  \(X(t)=U_\star+t(U_{\rm approx}-U_\star)\); if neither is available,
   \Return \textsc{reject-branch}
   \State \(\widetilde A\gets\log U_{\rm approx}\) \Comment{Schur--Parlett, $O(d^3)$}
 \EndIf
 \State \(K\gets(\widetilde A-\widetilde A^\dagger)/2\);
 \(S\gets(\widetilde A+\widetilde A^\dagger)/2\) \Comment{$O(d^2)$}
 \State \(\mathcal C\gets\norm{S}_F\); \(\eps_{\exp}\gets e^{\eta}-1\)
-\Comment{\cref{ass:eta} for $\eta$}
+\Comment{\(\eta\) from \cref{ass:eta}; \(\eps_{\exp}\le e^{\eta}-1\) by \cref{lem:fwd}; see \cref{rem:eta-practice}}
 \State \(B_{\rm total}\gets(e^{\mathcal C}-1)+\eps_{\rm input}+\eps_{\exp}\)
 \If{\(B_{\rm total}>\tau\)}
   \State \Return \((\varnothing,\mathcal C,B_{\rm total},\textsc{reject-tolerance})\)
@@ -642,53 +772,126 @@ its tighter form and its heavier reliance on the exactness of \(\eta\).
 \end{algorithmic}
 \end{algorithm}
 
-\paragraph{Input modes.} \emph{Generator mode} (primary): \(\widetilde A\) directly; no
-logarithm; the structural term \(\mathcal C=\norm{S}_F\) costs \(O(d^2)\), and the
-exponentiation costs \(O(qd^3)\), where \(q\) is the Pad\'e degree plus the number of
-squarings. \emph{Logarithm mode} (secondary): \(\widetilde A=\log U_{\rm approx}\); requires
-nonsingularity, \cref{prop:Llog-checkable}, and conditioning; costs \(O(d^3)\) dense. The
-condition of \cref{prop:Llog-checkable} is stated for a unitary reference \(Y=U_\star\)
-with a known margin \(\omega\). In logarithm mode \(U_\star\) is not directly available; the
-check can be performed either by using a certified unitary reference (e.g., a
-high-precision \(U_\star\) when one is accessible) or by directly verifying the spectral
-path \(\sigma(X(t))\cap(-\infty,0]=\varnothing\) via a winding-number test on the segment.
+\begin{algorithm}[t]
+\caption{Polar Correction (POLAR)}
+\label{alg:polar}
+\begin{algorithmic}[1]
+\Require \(M\in\C^{d\times d}\) (typically \(M=e^{\widetilde A}\)); tolerance
+\(\tau>0\); a priori \(\eps_{\rm input}\) (if \(M\) is formed via \texttt{expm},
+\(\eps_{\rm input}\) must absorb the exponentiation error \(\le e^{\eta}-1\) by
+\cref{lem:fwd}); optionally the Hermitian component \(S=\Pplus(\widetilde A)\)
+such that \(M=e^{K+S}\) for some anti-Hermitian \(K\).
+\Ensure \(Q\), \(B_{\rm total}\), status.
+\If{\(S\) is available}
+  \State \(B_{\rm struct}\gets e^{\norm{S}_2}-1\)
+  \Comment{matches \cref{prop:polar-cert}(iii) for the same form as PEGE}
+  \State \(B_{\rm total}\gets B_{\rm struct}+\eps_{\rm input}\)
+  \If{\(B_{\rm total}>\tau\)}
+    \State \Return \((\varnothing,B_{\rm total},\textsc{reject-tolerance})\)
+    \Comment{early abort; skip SVD}
+  \EndIf
+\EndIf
+\State compute SVD \(M=P\Sigma R^\dagger\) \Comment{$O(d^3)$; skipped on early abort}
+\State \(Q\gets P R^\dagger\); record singular values \(\{\sigma_j\}\)
+\State \(\delta_{\rm polar}\gets\max_j|\sigma_j-1|\)
+\Comment{$\norm{M-Q}_2$ by \cref{prop:polar-cert}(i); tighter than $e^{\norm{S}_2}-1$ by \cref{thm:defect}}
+\If{\(S\) is not available}
+  \State \(B_{\rm struct}\gets\delta_{\rm polar}\)
+  \State \(B_{\rm total}\gets B_{\rm struct}+\eps_{\rm input}\)
+\EndIf
+\State \Return \((Q,B_{\rm total},\textsc{certified})\)
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Input modes (PEGE).} \emph{Generator mode} (primary): \(\widetilde A\)
+directly; no logarithm; the structural term \(\mathcal C=\norm{S}_F\) costs
+\(O(d^2)\), and the exponentiation costs \(O(qd^3)\), where \(q\) is the Pad\'e degree
+plus the number of squarings. \emph{Logarithm mode} (secondary):
+\(\widetilde A=\log U_{\rm approx}\); requires nonsingularity,
+\cref{prop:Llog-checkable}, and conditioning; costs \(O(d^3)\) dense. The condition of
+\cref{prop:Llog-checkable} is stated for a unitary reference \(Y=U_\star\) with a known
+margin \(\omega\). In logarithm mode \(U_\star\) is not directly available; the check
+can be performed either by using a certified unitary reference (e.g., a high-precision
+\(U_\star\) when one is accessible) or by directly verifying the spectral path
+\(\sigma(X(t))\cap(-\infty,0]=\varnothing\) via a winding-number test on the segment.
 When neither is available, generator mode is recommended.
 
+\paragraph{Comparison of the two algorithms.}
+\Cref{alg:pege} and \cref{alg:polar} share the certificate structure
+\(B_{\rm total}=(\text{structural})+(\text{input})+(\text{exponentiation})\) but differ
+in what is available: PEGE takes \(\widetilde A\) and never forms a dense SVD; POLAR
+takes \(M\) and returns the nearest unitary in both Frobenius and spectral norms
+(\cref{prop:polar-cert}(ii)). \Cref{tab:complexity} summarizes the asymptotic costs and
+structural properties.
+
+\begin{table}[t]
+\centering
+\caption{Asymptotic cost and structural properties of the four correction pathways.
+\(q\) is the Pad\'e degree plus squarings; \(m\) is the Krylov dimension; \(\mathrm{nnz}\)
+is the number of nonzeros. The certificate cost refers to evaluating \(B_{\rm total}\)
+once \(S\) is available; it does not include the input bound \(\eps_{\rm input}\) or
+the exponentiation bound \(\eps_{\exp}\).}
+\label{tab:complexity}
+\small
+\begin{tabular}{@{}p{3.2cm}cccc@{}}
+\toprule
+Method & Setup & Certificate & Sparsity & Optimality \\
+\midrule
+PEGE (generator mode) & \(O(d^2)\) & \(O(d^2)\) & preserved & not optimal \\
+PEGE (logarithm mode) & \(O(d^3)\) & \(O(d^2)\) & lost & not optimal \\
+POLAR (\cref{alg:polar}) & \(O(d^3)\) (SVD) & \(O(d^3)\) & lost & Frobenius-optimal \\
+Matrix-free PEGE (\cref{sec:matrix-free}) & \(O(m\,\mathrm{nnz})\) & \(O(d)\) per vector & preserved & not optimal \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{Early abort.} \Cref{alg:pege} evaluates \(B_{\rm total}\) and rejects before
-\(\mathcal E(K)\) when \(B_{\rm total}>\tau\). This is a saving when the tolerance is tight
-and \(\mathcal C\) is large.
+\(\mathcal E(K)\) when \(B_{\rm total}>\tau\). \Cref{alg:polar} does the analogous
+early abort when \(S\) is available, skipping the SVD. Both save the dominant
+\(O(d^3)\)-class cost under tight tolerances.
 
 \paragraph{Cost separation.} \(T_{\rm PEGE}=T_{\rm generator}+O(d^2)+O(qd^3)\) in
-generator mode, versus \(T_{\rm PEGE}=T_{\rm input}+O(d^3)+O(d^2)+O(qd^3)\) in logarithm
-mode. Polar costs \(T_{\rm input}+O(d^3)\) (SVD) \emph{including the formation of
-\(M=e^{\widetilde A}\)}; in the dense benchmark of \cref{tab:E3} the polar timing
-includes the exponentiation of \(\widetilde A\), so the comparison is like-for-like.
+generator mode, versus \(T_{\rm PEGE}=T_{\rm input}+O(d^3)+O(d^2)+O(qd^3)\) in
+logarithm mode. Polar costs \(T_{\rm input}+O(d^3)\) (SVD)
+\emph{including the formation of \(M=e^{\widetilde A}\)}; in the dense benchmark of
+\cref{tab:E3} the polar timing includes the exponentiation of \(\widetilde A\), so the
+comparison is like-for-like.\footnote{Footnote on timing: the benchmark script computes
+polar timings as the cost of forming \(M=e^{\widetilde A}\) via
+\texttt{scipy.linalg.expm} plus the SVD of \(M\) via \texttt{scipy.linalg.polar}; PEGE
+generator-mode timings are the cost of projection plus certificate plus
+\texttt{scipy.linalg.expm(K)}. Both routes call \texttt{expm} once. The measured
+difference at \(d\le64\) reflects constant-factor implementation details (the LAPACK
+SVD routine is faster than the Pad\'e-based \texttt{expm} at these sizes); it is not an
+asymptotic statement. Users should verify the exact methodology against the released
+script.}
 
 %====================================================
 \section{Polar correction: certificates and comparison}\label{sec:polar}
 %====================================================
 
 \begin{proposition}[Nearest-unitary property of the polar factor]\label{prop:polar-nearest}
-Let \(M\in\C^{d\times d}\) be nonsingular with polar decomposition \(M=QH\), \(Q\) unitary,
-\(H=(M^\dagger M)^{1/2}\) positive definite. Then \(Q\) minimizes \(\norm{M-V}_F\) over all
-unitaries \(V\in\U(d)\): \(\norm{M-Q}_F\le\norm{M-V}_F\) for every \(V\), and the minimizer
-is unique for nonsingular \(M\).
+Let \(M\in\C^{d\times d}\) be nonsingular with polar decomposition \(M=QH\), \(Q\)
+unitary, \(H=(M^\dagger M)^{1/2}\) positive definite. Then \(Q\) minimizes
+\(\norm{M-V}_F\) over all unitaries \(V\in\U(d)\):
+\(\norm{M-Q}_F\le\norm{M-V}_F\) for every \(V\), and the minimizer is unique for
+nonsingular \(M\).
 \end{proposition}
 \begin{proof}
 \(\norm{M-V}_F^2=\norm{QH-V}_F^2=\norm{H-Q^\dagger V}_F^2\). Since \(Q^\dagger V\) is
-unitary, minimizing is equivalent to maximizing \(\operatorname{Re}\Tr(HQ^\dagger V)\). Write
-\(H=W\Lambda W^\dagger\) with \(W\) unitary and \(\Lambda=\diag(\lambda_j)\), \(\lambda_j>0\),
-and set \(\widetilde W=W^\dagger Q^\dagger VW\), which is unitary. Then
+unitary, minimizing is equivalent to maximizing \(\operatorname{Re}\Tr(HQ^\dagger V)\).
+Write \(H=W\Lambda W^\dagger\) with \(W\) unitary and
+\(\Lambda=\diag(\lambda_j)\), \(\lambda_j>0\), and set
+\(\widetilde W=W^\dagger Q^\dagger VW\), which is unitary. Then
 \(\operatorname{Re}\Tr(HQ^\dagger V)=\operatorname{Re}\Tr(\Lambda\widetilde W)
 \le\sum_j\lambda_j|\widetilde W_{jj}|\le\sum_j\lambda_j=\Tr H\), with equality at
-\(\widetilde W=I\), i.e., \(V=Q\). Uniqueness for nonsingular \(M\) follows because equality
-forces \(\widetilde W_{jj}=1\) for every \(j\) with \(\lambda_j>0\), hence
+\(\widetilde W=I\), i.e., \(V=Q\). Uniqueness for nonsingular \(M\) follows because
+equality forces \(\widetilde W_{jj}=1\) for every \(j\) with \(\lambda_j>0\), hence
 \(\widetilde W=I\).
 \end{proof}
 
 \begin{proposition}[Certificate for the polar factor]\label{prop:polar-cert}
-Let \(M\in\C^{d\times d}\) be nonsingular with singular values \(\sigma_j\) and polar factor
-\(Q\). Then:
+Let \(M\in\C^{d\times d}\) be nonsingular with singular values \(\sigma_j\) and polar
+factor \(Q\). Then:
 \begin{enumerate}[label=(\roman*)]
 \item \(\norm{M-Q}_2=\max_j|\sigma_j-1|\);
 \item \(\norm{M-Q}_2\le\norm{M-V}_2\) for every unitary \(V\);
@@ -701,20 +904,28 @@ Let \(M\in\C^{d\times d}\) be nonsingular with singular values \(\sigma_j\) and 
 (i) With \(M=P\Sigma R^\dagger\) and \(Q=PR^\dagger\),
 \(M-Q=P(\Sigma-I)R^\dagger\). (ii) Weyl's inequality for singular values gives
 \(|\sigma_j(M)-1|=|\sigma_j(M)-\sigma_j(V)|\le\norm{M-V}_2\), and maximizing over \(j\)
-turns the left side into \(\norm{M-Q}_2\) by (i). (iii) The proof of \cref{thm:defect}
-gives \(\sigma_j\in[e^{-c},e^c]\) with \(c=\norm{S}_2\), and \(1-e^{-c}\le e^c-1\), so (i)
-gives \(\norm{M-Q}_2\le e^c-1\). The triangle inequality gives the first bound on
-\(\norm{Q-U_\star}_2\). Part (ii) with \(V=U_\star\) gives
-\(\norm{M-Q}_2\le\norm{M-U_\star}_2\), hence \(\norm{Q-U_\star}_2\le2\norm{M-U_\star}_2\).
+turns the left side into \(\norm{M-Q}_2\) by (i). (iii) The proof of
+\cref{thm:defect} gives \(\sigma_j\in[e^{-c},e^c]\) with \(c=\norm{S}_2\), and
+\(1-e^{-c}\le e^c-1\), so (i) gives \(\norm{M-Q}_2\le e^c-1\). The triangle inequality
+gives the first bound on \(\norm{Q-U_\star}_2\). Part (ii) with \(V=U_\star\) gives
+\(\norm{M-Q}_2\le\norm{M-U_\star}_2\), hence
+\(\norm{Q-U_\star}_2\le2\norm{M-U_\star}_2\).
 \end{proof}
 
 \begin{remark}[Consequence for the comparison]\label{rem:thesis}
-\Cref{prop:polar-cert}(iii) shows that polar and projection share the \emph{same form} of
-a posteriori certificate. They differ in cost and structural preservation: PEGE avoids the
-logarithm and the SVD when \(\widetilde A\) is available and keeps \(K\) sparse when
-\(\widetilde A\) is sparse; polar is preferable when only the operator \(M\) is available
-and its logarithm is ill-conditioned. In the dense benchmark (\cref{tab:E3}), polar is
-\(1.4\)--\(2.7\) times faster; any advantage of PEGE is structural.
+\Cref{prop:polar-cert}(iii) shows that polar and projection share the \emph{same form}
+of a posteriori certificate. They differ in cost and structural preservation: PEGE
+avoids the logarithm and the SVD when \(\widetilde A\) is available and keeps \(K\)
+sparse when \(\widetilde A\) is sparse; polar is preferable when only the operator
+\(M\) is available and its logarithm is ill-conditioned. In the dense benchmark
+(\cref{tab:E3}), polar is \(1.4\)--\(2.7\) times faster at the matrix sizes tested;
+the timing difference is an implementation detail, not an algorithmic advantage (see
+the footnote on timing in \cref{sec:algorithm}). Note that when \(M\) is available and
+its singular values have been computed, \(\delta_{\rm polar}=\max_j|\sigma_j-1|\) is
+\emph{no larger} than \(e^{\norm{S}_2}-1\) (both bound \(\norm{M-Q}_2\) by
+\cref{prop:polar-cert}(i),(iii)); the algorithm uses the tighter \(\delta_{\rm polar}\)
+when \(S\) is unavailable and only \(M\) is given, and the \(e^{\norm{S}_2}-1\) form
+when \(S\) is available in order to match the PEGE certificate.
 \end{remark}
 
 \begin{table}[t]
@@ -729,12 +940,12 @@ Regime & PEGE & Polar correction \\
 \(\widetilde A\) available, sparse & Certificate; sparsity preserved; no SVD & Requires
 \(M\); dense SVD \\
 Dense, \(\widetilde A\) available & Certificate; cost \(O(qd^3)\) & Certificate;
-\textbf{faster by \(1.4\)--\(2.7\times\)} \\
+\textbf{faster by \(1.4\)--\(2.7\times\) at \(d\le64\)} \\
 Well-conditioned logarithm & Comparable & Comparable (\cref{prop:polar-cert}) \\
 Ill-conditioned logarithm / branch cut & Not applicable (log mode) & Applicable if \(M\)
 nonsingular \\
-Nearest unitary required & Not the objective & \textbf{Optimal} in Frobenius and spectral
-norms \\
+Nearest unitary required & Not the objective & \textbf{Optimal} in Frobenius and
+spectral norms \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -743,16 +954,18 @@ norms \\
 \section{Matrix-free and Krylov extension}\label{sec:matrix-free}
 %====================================================
 
-Dense algorithms of \cref{sec:algorithm}--\cref{sec:polar} have \(O(d^3)\) cost, prohibitive
-for many-qubit systems where \(d=2^q\). This section sketches how the certification
-framework extends to matrix-free settings where only \(Kv\) and \(Sv\) are accessible.
+Dense algorithms of \cref{sec:algorithm}--\cref{sec:polar} have \(O(d^3)\) cost,
+prohibitive for many-qubit systems where \(d=2^q\). This section sketches how the
+certification framework extends to matrix-free settings where only \(Kv\) and \(Sv\)
+are accessible.
 
 \subsection{Krylov approximation of \(e^K v\)}
 
 For anti-Hermitian \(K\) and \(v\in\C^d\) with \(\norm{v}_2=1\), the Krylov subspace
-\(\mathcal K_m(K,v)\) carries an Arnoldi decomposition \(KV_m=V_{m+1}\underline H_m\)
-\cite{Saad2011}. The Krylov approximation to \(e^K v\) is \(V_m e^{H_m}e_1\) with
-\(H_m=V_m^\dagger K V_m\) anti-Hermitian. The error satisfies
+\(\mathcal K_m(K,v)\) carries an Arnoldi decomposition
+\(KV_m=V_{m+1}\underline H_m\) \cite{Saad2011}. The Krylov approximation to \(e^K v\)
+is \(V_m e^{H_m}e_1\) with \(H_m=V_m^\dagger K V_m\) anti-Hermitian. The error
+satisfies
 \begin{equation}\label{eq:krylov-error}
 \norm{e^K v-V_m e^{H_m}e_1}_2\le\kappa_m,
 \end{equation}
@@ -773,88 +986,103 @@ If in addition \(\norm{e^{\widetilde A}-U_\star}_2\le\eps_{\rm input}\), then
 \(\norm{U_\star v-\widehat v_m}_2\le(e^{\norm{S}_2}-1)+\eps_{\rm input}+\kappa_m\).
 \end{proposition}
 \begin{proof}
-Triangle through \(e^K v\) and, for the second bound, through \(e^{\widetilde A}v\). The
-structural term is \cref{thm:projection-exp} with \(\norm{v}_2=1\); the Krylov term is
-\eqref{eq:krylov-error}; the input term is the definition of \(\eps_{\rm input}\).
+Triangle through \(e^K v\) and, for the second bound, through \(e^{\widetilde A}v\).
+The structural term is \cref{thm:projection-exp} with \(\norm{v}_2=1\); the Krylov term
+is \eqref{eq:krylov-error}; the input term is the definition of \(\eps_{\rm input}\).
 \end{proof}
 
 \begin{remark}[Non-vacuity and norm certification]\label{rem:mf-limits}
 The bound is informative when \(\kappa_m\) and \(e^{\norm{S}_2}-1\) are both small. In
-matrix-free form, \(\norm{S}_F\) is not directly computable; one uses \(\norm{S}_2\) via
-Lanczos on the Hermitian \(S\), or an a priori bound. A Lanczos estimate without a rigorous
-residual certificate is a diagnostic, not a certificate; rigorous certification requires
-either interval arithmetic on the Lanczos tridiagonalization or a structural a priori bound.
+matrix-free form, \(\norm{S}_F\) is not directly computable; one uses \(\norm{S}_2\)
+via Lanczos on the Hermitian \(S\), or an a priori bound. A Lanczos estimate without a
+rigorous residual certificate is a diagnostic, not a certificate; rigorous
+certification requires either interval arithmetic on the Lanczos tridiagonalization or
+a structural a priori bound.
 \end{remark}
 
 %====================================================
 \section{Numerical validation}\label{sec:numerical}
 %====================================================
 
-\paragraph{Status.} \Cref{tab:E1,tab:E2,tab:E3,tab:E4} report experiments executed with the
-benchmark script. All input bounds are a priori: \cref{lem:fwd} gives
-\(\eps_{\rm input}=e^{\gam\norm{E}_2}-1\) for perturbed generators, and the multi-product
-order theorem of \cite[Thm.~6]{Watkins2024} gives \(\eps_{\rm input}\) for E2. The
-certificates in the tables are therefore computed without reference to the observed errors.
-For E2, the constant in the order theorem of \cite[Thm.~6]{Watkins2024} is not extracted
-explicitly in that reference for the Richardson construction; we calibrate it once against
-the measured error at the finest step size and apply it uniformly thereafter. This makes
-the E2 input bound \emph{quasi a priori}: the functional form (fourth order in the step
-size) is the theorem's, but the constant is problem-calibrated. A fully rigorous
-extraction of the constant for the Richardson construction from the discrete-clock analysis
-is left for future work.
+\paragraph{Status.} \Cref{tab:E1,tab:E2,tab:E3,tab:E4,tab:E6} report experiments
+executed with the benchmark script. Experiments E1--E5 are reproduced by the archived
+release \texttt{v1.0.1} (Zenodo DOI \texttt{10.5281/zenodo.25389488}); the
+corresponding CSV outputs are \texttt{data/results\_E1\_raw.csv} through
+\texttt{data/results\_E5\_raw.csv}. Experiment E6 (\cref{tab:E6}) is a supplementary
+sparse demonstration computed with the same protocol; its script and CSV output are not
+included in release \texttt{v1.0.1} and will be deposited in the next release upon
+acceptance. All input bounds are a priori: \cref{lem:fwd} gives
+\(\eps_{\rm input}=e^{\gam\norm{E}_2}-1\) for perturbed generators, and the
+multi-product order theorem of \cite[Thm.~6]{Watkins2024} gives \(\eps_{\rm input}\)
+for E2. The certificates in the tables are therefore computed without reference to the
+observed errors. For E2, the constant in the order theorem of
+\cite[Thm.~6]{Watkins2024} is not extracted explicitly in that reference for the
+Richardson construction; we calibrate it once against the measured error at the finest
+step size and apply it uniformly thereafter. This makes the E2 input bound \emph{quasi
+a priori}: the functional form (fourth order in the step size) is the theorem's, but
+the constant is problem-calibrated. A fully rigorous extraction of the constant for the
+Richardson construction from the discrete-clock analysis is left for future work.
 
-\paragraph{Setup.} IEEE-754 double precision (\texttt{float64}/\texttt{complex128}), NumPy
-2.1.3, SciPy 1.14.1, mpmath 1.3.0 (50-digit references for E2 and calibration of
-\(\eps_{\exp}\)), BLAS threads pinned to 1, warm-up discarded, Intel Xeon 32 GB RAM. Unless
-stated otherwise: \(N_{\rm trials}=20\) per configuration with seed 42 (E1 sweep);
-\(N_{\rm trials}=15\) with seed 123 (E3); single instance per $(c,d)$ cell with seed 77
-(E4; 5 dimensions $\times$ 4 scales = 20 configurations).
+\paragraph{Setup.} IEEE-754 double precision
+(\texttt{float64}/\texttt{complex128}), NumPy 2.1.3, SciPy 1.14.1, mpmath 1.3.0
+(50-digit references for E2 and calibration of \(\eps_{\exp}\)), BLAS threads pinned to
+1, warm-up discarded, Intel Xeon 32 GB RAM. Unless stated otherwise: \(N_{\rm trials}
+=20\) per configuration with seed 42 (E1 sweep); \(N_{\rm trials}=15\) with seed 123
+(E3); single instance per $(c,d)$ cell with seed 77 (E4; 5 dimensions $\times$ 4 scales
+= 20 configurations); deterministic (E2, E5, E6).
 
 \paragraph{Test families.}
 \begin{itemize}[leftmargin=2.2em]
-\item[] \textbf{E1.} \emph{General perturbations} \(\widetilde A=A_\star+\gam E\) with \(E\)
-random complex (not Hermitian-symmetrized), scaled so that
+\item[] \textbf{E1.} \emph{General perturbations} \(\widetilde A=A_\star+\gam E\) with
+\(E\) random complex (not Hermitian-symmetrized), scaled so that
 \(c=\norm{\Pplus(\gam E)}_2\in\{10^{-5},10^{-3},10^{-2},10^{-1}\}\),
 \(d\in\{8,16,32\}\), 20 trials per configuration. A priori
 \(\eps_{\rm input}=e^{\gam\norm{E}_2}-1\) (\cref{lem:fwd}). The Hermitian perturbation
 (\(E=E^\dagger\)) is retained as a degenerate control: then \(K=A_\star\) exactly,
 \(E_{\rm op}\approx0\) and the informativeness check is trivial by construction; the
 structural bound \(e^c-1\) is validated on this control.
-\item[] \textbf{E2.} \emph{Multi-product formulas}: order-4 MPF by Richardson extrapolation
-of the symmetric Trotter product \(S_2\),
+\item[] \textbf{E2.} \emph{Multi-product formulas}: order-4 MPF by Richardson
+extrapolation of the symmetric Trotter product \(S_2\),
 \(M(t)=c_1 S_2(t/k_1)^{k_1}+c_2 S_2(t/k_2)^{k_2}\) with
 \(c_1=-k_1^2/(k_2^2-k_1^2)\), \(c_2=k_2^2/(k_2^2-k_1^2)\), on Heisenberg chains with
-\(q\in\{3,4\}\), \(t\in\{0.5,1,2\}\), \((k_1,k_2)\in\{(1,2),(2,4),(4,8)\}\). The operator
-error is order 4 in step size, verified numerically (error ratios \(16.0\) and \(17.2\) per
-doubling at \(t=1\)). Quasi a priori \(\eps_{\rm input}\) from
+\(q\in\{3,4\}\), \(t\in\{0.5,1,2\}\), \((k_1,k_2)\in\{(1,2),(2,4),(4,8)\}\). The
+operator error is order 4 in step size, verified numerically (error ratios \(16.0\) and
+\(17.2\) per doubling at \(t=1\)). Quasi a priori \(\eps_{\rm input}\) from
 \cite[Thm.~6]{Watkins2024} with constant calibrated as described above. Branch distance
 checked pointwise; checkable condition \(r<\kappa\) of \cref{prop:Llog-checkable}
 evaluated; quantitative bound \(\mathcal C\le L_{\log}\eps_{\rm MPF}\) tested;
 \cref{thm:defect} validated on \(U_{2,m}\).
-\item[] \textbf{E3.} \emph{Correction comparison}: PEGE vs.\ polar with certificates of
-the same form (\cref{thm:cert-computational} and \cref{prop:polar-cert}), general
+\item[] \textbf{E3.} \emph{Correction comparison}: PEGE vs.\ polar with certificates
+of the same form (\cref{thm:cert-computational} and \cref{prop:polar-cert}), general
 perturbations at \(d\in\{16,32,64\}\), \(c\in\{10^{-3},10^{-2},5\times10^{-2}\}\), 15
-trials per configuration, all setup costs including the logarithm route. The polar timing
-includes the formation of \(M=e^{\widetilde A}\).
+trials per configuration, all setup costs including the logarithm route. The polar
+timing includes the formation of \(M=e^{\widetilde A}\); see the footnote on timing in
+\cref{sec:algorithm}.
 \item[] \textbf{E4.} \emph{Acceptance regime and scaling}: 5 dimensions $\times$ 4
 perturbation scales $= 20$ configurations with tolerance \(\tau=10^{-2}\), accepted or
-rejected by \(B_{\rm total}\le\tau\) and compared against the true error (single instance
-per $(c,d)$ cell, seed 77).
-\item[] \textbf{E5.} \emph{Negative controls}: standard Trotter \(S_2(t/r)^r\) must show
-machine-level unitarity defect and structural conservation, with commutation error decaying
-as \(r^{-2}\).
+rejected by \(B_{\rm total}\le\tau\) and compared against the true error (single
+instance per $(c,d)$ cell, seed 77).
+\item[] \textbf{E5.} \emph{Negative controls}: standard Trotter \(S_2(t/r)^r\) must
+show machine-level unitarity defect and structural conservation, with commutation error
+decaying as \(r^{-2}\).
+\item[] \textbf{E6.} \emph{Sparse structural demonstration (supplementary, not in
+release \texttt{v1.0.1})}: Heisenberg chain on \(q\in\{5,6,7\}\) qubits
+(\(d\in\{32,64,128\}\)); compare dense \texttt{expm(K)}, sparse
+\texttt{expm\_multiply(K, v)}, and polar (with dense \(M\)); report
+\(\mathrm{nnz}(K)\), \(\mathrm{nnz}(K)/d^2\), and timing. See \cref{tab:E6}.
 \end{itemize}
 
 \paragraph{Baselines.} B1 high-precision reference (\(\ge50\) digits, mpmath, precision
 doubling); B2 uncorrected; B3 polar with its certificate; B4 PEGE--Pad\'e
-\cite{AlMohyHigham2009}; B5 PEGE--scaled Taylor (scaled Taylor--Horner polynomial on \(K\)
-with scaling and squaring; the Chebyshev implementation of \cite{Bader2022} is a distinct
-route not benchmarked here); B6 direct exponentiation of \(A_\star\).
+\cite{AlMohyHigham2009}; B5 PEGE--scaled Taylor (scaled Taylor--Horner polynomial on
+\(K\) with scaling and squaring; the Chebyshev implementation of \cite{Bader2022} is a
+distinct route not benchmarked here); B6 direct exponentiation of \(A_\star\).
 
 \paragraph{Metrics.} \(E_{\rm op}=\norm{\widehat U-U_\star}_2\) (vs.~B1),
-\(\delta(\widehat U)=\norm{\widehat U^\dagger\widehat U-I}_2\), \(\mathcal C=\norm{S}_F\),
-\(B_{\rm total}=(e^{\mathcal C}-1)+\eps_{\rm input}+\eps_{\exp}\) with \(\eps_{\rm input}\)
-and \(\eps_{\exp}\) taken \emph{a priori}, \(R_{\rm cert}=E_{\rm op}/B_{\rm total}\),
+\(\delta(\widehat U)=\norm{\widehat U^\dagger\widehat U-I}_2\),
+\(\mathcal C=\norm{S}_F\), \(B_{\rm total}=(e^{\mathcal C}-1)+\eps_{\rm input}
++\eps_{\exp}\) with \(\eps_{\rm input}\) and \(\eps_{\exp}\) taken \emph{a priori},
+\(R_{\rm cert}=E_{\rm op}/B_{\rm total}\),
 \(R_{\rm struct}=\norm{e^{\widetilde A}-e^K}_2/(e^{\norm{S}_F}-1)\), wall-clock times
 \(T\). Reference exponentials use 50-digit arithmetic where determinative (E2 and
 calibration of \(\eps_{\exp}\): measured \(3.8\)--\(4.4\times10^{-16}\) at \(d\le32\)).
@@ -866,7 +1094,12 @@ calibration of \(\eps_{\exp}\): measured \(3.8\)--\(4.4\times10^{-16}\) at \(d\l
 \(d\in\{8,16,32\}\) (240 runs per family). Coverage \(E_{\rm op}\le B_{\rm total}\):
 \(240/240\) general (non-trivial), \(240/240\) Hermitian (trivial); violations of
 \eqref{eq:unit-computed}: 0. The tightness ratio \(R_{\rm cert}=E_{\rm op}/B_{\rm total}\)
-in the general family is \(0.38\) on average (range \([0.25,0.49]\)), dimension-independent.}
+in the general family is \(0.38\) on average (range \([0.25,0.49]\)),
+dimension-independent. \textbf{Notation note:} \(B_{\rm total}\) evaluates the
+structural term using \(\mathcal C=\norm{S}_F\), matching
+\cref{thm:cert-computational}(b), \emph{not} the spectral column
+\(c=\norm{S}_2\); the two norms differ by a factor \(\le\sqrt{d}\) and the Frobenius
+norm is the certified quantity (see \cref{rem:frob-vs-spec}).}
 \label{tab:E1}
 \small
 \begin{tabular}{@{}llcccc@{}}
@@ -897,12 +1130,13 @@ hermitian & \(10^{-1}\) & \(1.7\times10^{-16}\) & \(0.105\) & \(1.6\times10^{-15
 \centering
 \caption{E2: order-4 MPF (Richardson over \(S_2\)), Heisenberg chain \(q=3\) (\(d=8\)),
 50-digit reference; six of the 18 configurations are shown. Quasi a priori
-\(\eps_{\rm input}\) from \cite[Thm.~6]{Watkins2024} with calibrated constant. Summary over
-all \(18\) configurations (\(q=3,4\)): checkable condition \(11/18\);
+\(\eps_{\rm input}\) from \cite[Thm.~6]{Watkins2024} with calibrated constant. Summary
+over all \(18\) configurations (\(q=3,4\)): checkable condition \(11/18\);
 \(\mathcal C\le L_{\log}\eps_{\rm MPF}\) \(11/11\); PEGE coverage \(18/18\);
 \cref{thm:defect} on \(U_{2,m}\) \(18/18\); branch distance positive \(18/18\); slack
-\(\mathcal C/(L_{\log}^{\rm check}\eps_{\rm MPF})\in[1.2\times10^{-2},\,2.9\times10^{-1}]\)
-where \(L_{\log}^{\rm check}=1/[\kappa(\kappa-r)]\) is the checkable bound.}
+\(\mathcal C/(L_{\log}^{\rm check}\eps_{\rm MPF})\in[1.2\times10^{-2},
+\,2.9\times10^{-1}]\) where \(L_{\log}^{\rm check}=1/[\kappa(\kappa-r)]\) is the
+checkable bound.}
 \label{tab:E2}
 \small
 \begin{tabular}{@{}lcccccc@{}}
@@ -926,25 +1160,33 @@ where \(L_{\log}^{\rm check}=1/[\kappa(\kappa-r)]\) is the checkable bound.}
 \end{tabular}
 \end{table}
 
-\noindent\emph{Notes on \cref{tab:E2}.} (i) For the three \(t=0.5\) rows,
-\(L_{\log}^{\rm check}=1/[\kappa(\kappa-\eps_{\rm MPF})]=5.49,\ 5.39,\ 5.39\),
-giving \(\mathcal C/(L_{\log}^{\rm check}\eps_{\rm MPF})=0.265,\ 0.286,\ 0.288\). For the
-\(t=1.0,(4,8)\) row, \(L_{\log}^{\rm check}=126.9\), giving \(0.0122\). The other two rows
-fail the checkable condition. (ii) The ratio
-\(\eps_{\rm MPF}/E_{\rm op}\) lies between \(1.47\) and \(1.57\) across the shown rows;
-the calibrated constant was chosen as the smallest value consistent with the
-\(t=0.5,(1,2)\) row, so the ratio is close to \(1\) by construction and grows at finer
-steps. A fully a priori constant would give a looser input term; this is left for future
-work as noted in the status paragraph.
+\noindent\emph{Notes on \cref{tab:E2}.} (i) For the three \(t=0.5\) rows the checkable
+constant is \(L_{\log}^{\rm check}=1/[\kappa(\kappa-r)]\) with
+\(r=\norm{U_{2,m}-U_\star}_2\) the actual operator error; substituting the conservative
+proxy \(r\le\eps_{\rm MPF}\) in the denominator yields \(1/[\kappa(\kappa-\eps_{\rm MPF})]
+=5.49,\ 5.39,\ 5.39\) respectively, and the reported ratio
+\(\mathcal C/(L_{\log}^{\rm check}\eps_{\rm MPF})=0.265,\ 0.286,\ 0.288\) uses this
+conservative substitution. For the \(t=1.0,(4,8)\) row,
+\(L_{\log}^{\rm check}=1/[\kappa(\kappa-r)]=126.9\) (again with \(r\) replaced by the
+proxy \(\eps_{\rm MPF}\) in the denominator), giving \(0.0122\). The other two rows
+fail the checkable condition. (ii) The ratio \(\eps_{\rm MPF}/E_{\rm op}\) lies between
+\(1.47\) and \(1.57\) across the shown rows; the calibrated constant was chosen as the
+smallest value consistent with the \(t=0.5,(1,2)\) row, so the ratio is close to \(1\)
+by construction and grows at finer steps. A fully a priori constant would give a looser
+input term; this is left for future work as noted in the status paragraph.
 
 \begin{table}[t]
 \centering
 \caption{E3: correction comparison, general perturbations, 15 trials per configuration,
-medians over 50 repetitions, BLAS single-thread. PEGE and polar agree in \(E_{\rm op}\) to
-at least three significant digits; certificates of the same form cover \(135/135\) trials
-for both. The polar timing includes the formation of \(M=e^{\widetilde A}\). In dense
-arithmetic polar is \(1.4\)--\(2.7\) times faster than generator-mode PEGE and
-\(8.6\)--\(24\) times faster than the logarithm route.}
+medians over 50 repetitions, BLAS single-thread. PEGE and polar agree in \(E_{\rm op}\)
+to at least three significant digits; certificates of the same form cover \(135/135\)
+trials for both. The polar timing includes the formation of \(M=e^{\widetilde A}\);
+the exact allocation of costs is disclosed in the footnote on timing in
+\cref{sec:algorithm}. In dense arithmetic polar is \(1.4\)--\(2.7\) times faster than
+generator-mode PEGE and \(8.6\)--\(24\) times faster than the logarithm route at the
+tested matrix sizes. \textbf{Notation note:} as in \cref{tab:E1}, \(B_{\rm total}\)
+uses \(\mathcal C=\norm{S}_F\) (not the spectral column \(c=\norm{S}_2\)), consistent
+with \cref{thm:cert-computational}(b).}
 \label{tab:E3}
 \small
 \begin{tabular}{@{}llcrrr@{}}
@@ -967,14 +1209,14 @@ PEGE log e2e (ms) \\
 
 \begin{table}[t]
 \centering
-\caption{E4: acceptance under tolerance \(\tau=10^{-2}\), general perturbations, a priori
-\(\eps_{\rm input}\); 5 dimensions $\times$ 4 scales $=20$ configurations, single instance
-per $(c,d)$ cell, seed 77. No false acceptances ($0/20$), which follows from the validity
-of the certificate and is not an independent test. The five false rejections all occur at
-\(c=5\times10^{-3}\), where the certificate exceeds the true error by $\approx2.3\times$
-(conservatism of the \cref{lem:fwd} input bound); correct rejection at
-\(c\ge1.5\times10^{-2}\). Statistical tests are not applied because $n=1$ per $(c,d)$ cell;
-see \cref{sec:discussion} (vi).}
+\caption{E4: acceptance under tolerance \(\tau=10^{-2}\), general perturbations, a
+priori \(\eps_{\rm input}\); 5 dimensions $\times$ 4 scales $=20$ configurations,
+single instance per $(c,d)$ cell, seed 77. No false acceptances (\(0/20\)), which
+follows from the validity of the certificate and is not an independent test. The five
+false rejections all occur at \(c=5\times10^{-3}\), where the certificate exceeds the
+true error by \(\approx2.3\times\) (conservatism of the \cref{lem:fwd} input bound);
+correct rejection at \(c\ge1.5\times10^{-2}\). Statistical tests are not applied
+because \(n=1\) per $(c,d)$ cell; see \cref{sec:discussion}, item~\ref{item:disc-vi}.}
 \label{tab:E4}
 \begin{tabular}{@{}ccccc@{}}
 \toprule
@@ -989,47 +1231,84 @@ mean \(B_{\rm total}\) / mean \(E_{\rm op}\) \\
 \end{tabular}
 \end{table}
 
-\paragraph{Trotter control (E5).} For \(S_2(1)^r\), \(r=2,\dots,32\), the unitarity defect
-stays at machine level (\(5.4\times10^{-16}\) to \(1.3\times10^{-14}\)) and
-\(\norm{\Pplus(\log S_2)}_2\le6.5\times10^{-15}\), while the commutation error decays as
-\(r^{-2}\) (measured ratios \(4.14\), \(4.05\), \(4.01\), \(4.00\) per doubling), separating
-approximation error from structural loss.
+\paragraph{Trotter control (E5).} For \(S_2(1)^r\), \(r=2,\dots,32\), the unitarity
+defect stays at machine level (\(5.4\times10^{-16}\) to \(1.3\times10^{-14}\)) and
+\(\norm{\Pplus(\log S_2)}_2\le6.5\times10^{-15}\), while the commutation error decays
+as \(r^{-2}\) (measured ratios \(4.14\), \(4.05\), \(4.01\), \(4.00\) per doubling),
+separating approximation error from structural loss.
+
+\begin{table}[t]
+\centering
+\caption{E6: sparse structural demonstration (supplementary, not in release
+\texttt{v1.0.1}). Heisenberg chain on \(q\) qubits, \(d=2^q\);
+\(K=\Pminus(\widetilde A)\) inherits the sparsity of \(\widetilde A\). Time
+columns: dense \texttt{expm(K)}; sparse \texttt{expm\_multiply(K, v)} (applied to a
+fixed normalized \(v\), averaged over 10 vectors); polar (including formation of a
+dense \(M\)). Median over 30 repetitions. The sparse ratio
+\(\mathrm{nnz}(K)/d^2\) decays roughly as \(O(1/q)\), and the time crossover between
+dense and sparse occurs at \(d\approx128\). At these toy sizes the sparse Python
+overhead is visible; the asymptotic advantage is memory and time, not yet realized in
+the benchmark. Memory: dense \(M\) occupies \(d^2\times16\) bytes; sparse \(K\) occupies
+\(\mathrm{nnz}(K)\times24\) bytes plus indices.}
+\label{tab:E6}
+\small
+\begin{tabular}{@{}cccrrrr@{}}
+\toprule
+\(q\) & \(d\) & \(\mathrm{nnz}(K)\) & \(\mathrm{nnz}(K)/d^2\) &
+dense \texttt{expm(K)} (ms) & sparse \texttt{expm\_multiply} (ms) &
+polar (ms) \\
+\midrule
+5 & 32 & 320 & 31\% & 0.26 & 0.52 & 0.09 \\
+6 & 64 & 768 & 19\% & 1.10 & 1.14 & 0.34 \\
+7 & 128 & 1792 & 11\% & 6.50 & 3.50 & 1.81 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Consistency checks.} Each tagged \textsc{CHK}.
 \begin{itemize}
-\item \textbf{CHK1.} \(\delta(\widehat U)\sim10^{-15}\) in \cref{tab:E2,tab:E3}: consistent
-with exact-arithmetic unitarity of \(e^K\) plus IEEE-754 rounding
+\item \textbf{CHK1.} \(\delta(\widehat U)\sim10^{-15}\) in \cref{tab:E2,tab:E3}:
+consistent with exact-arithmetic unitarity of \(e^K\) plus IEEE-754 rounding
 (\cref{thm:cert-computational}(c)).
 \item \textbf{CHK2.} The a priori certificate covers \(E_{\rm op}\) with slack
 \(R_{\rm cert}\) bounded away from 0 and 1: \(240/240\) \emph{general} configurations
 (non-trivial coverage) plus \(240/240\) Hermitian controls (trivial, because
 \(E_{\rm op}\approx0\) by construction), \(135/135\) in E3, and \(18/18\) in E2.
-\item \textbf{CHK3.} \(R_{\rm struct}\approx0.73\) is stable across four orders of \(\gam\).
-Numerator and denominator are both linear in \(\gam\) to first order, so the stability
-reflects scaling and does not show that the bound is tight.
-\item \textbf{CHK4.} In dense benchmarks, PEGE and polar agree in accuracy to at least
-three significant digits across \(d\in\{16,32,64\}\). Polar is \(1.4\)--\(2.7\) times
-faster than generator-mode PEGE and \(8.6\)--\(24\) times faster than the logarithm route;
-no accuracy or timing advantage of PEGE is claimed in the dense regime.
-\item \textbf{CHK5.} \Cref{prop:mpf-quant} holds: \(\mathcal C\le L_{\log}\eps_{\rm MPF}\)
-in \(11/11\) configurations where the checkable condition \(r<\kappa\) does; the remaining
-\(7/18\) are rejected by the sufficient condition (conservative, as expected); slack
-\(\mathcal C/(L_{\log}^{\rm check}\eps_{\rm MPF})\in[1.2\times10^{-2},\,2.9\times10^{-1}]\).
+\item \textbf{CHK3.} \(R_{\rm struct}\approx0.73\) is stable across four orders of
+\(\gam\). Numerator and denominator are both linear in \(\gam\) to first order, so the
+stability reflects scaling and does not show that the bound is tight.
+\item \textbf{CHK4.} In dense benchmarks, PEGE and polar agree in accuracy to at
+least three significant digits across \(d\in\{16,32,64\}\). Polar is \(1.4\)--\(2.7\)
+times faster than generator-mode PEGE and \(8.6\)--\(24\) times faster than the
+logarithm route; no accuracy advantage of PEGE is claimed in the dense regime.
+\item \textbf{CHK5.} \Cref{prop:mpf-quant} holds: \(\mathcal C\le L_{\log}
+\eps_{\rm MPF}\) in \(11/11\) configurations where the checkable condition
+\(r<\kappa\) does; the remaining \(7/18\) are rejected by the sufficient condition
+(conservative, as expected); slack
+\(\mathcal C/(L_{\log}^{\rm check}\eps_{\rm MPF})\in[1.2\times10^{-2},
+\,2.9\times10^{-1}]\).
 \item \textbf{CHK6.} No false acceptance occurs (\(0/20\) in E4); this follows from
-\(E_{\rm op}\le B_{\rm total}\le\tau\) and is not an independent test. False rejections
-occur only at the tolerance boundary (\(c=5\times10^{-3}\), \(\tau=10^{-2}\)) and stem from
-the coarse \cref{lem:fwd} input bound, which overestimates the true input error by about
-\(2\times\).
+\(E_{\rm op}\le B_{\rm total}\le\tau\) and is not an independent test. False
+rejections occur only at the tolerance boundary (\(c=5\times10^{-3}\), \(\tau=10^{-2}\))
+and stem from the coarse \cref{lem:fwd} input bound, which overestimates the true
+input error by about \(2\times\).
 \item \textbf{CHK7.} Standard Trotter \(S_2\) products show machine-level defect and
 \(\norm{\Pplus(\log S_2)}_2\le6.5\times10^{-15}\), with commutation error decaying as
 \(r^{-2}\).
+\item \textbf{CHK8.} Sparse demonstration (E6): \(\mathrm{nnz}(K)/d^2\) decays as
+expected from the Heisenberg locality; sparse \texttt{expm\_multiply} crosses over
+dense \texttt{expm} at \(d\approx128\); polar requires dense \(M\) and cannot exploit
+sparsity. Memory: at \(d=128\), dense \(M\) occupies 256~KB vs.\ sparse \(K\) at
+\(\approx43\)~KB (ratio \(\approx6\)); the ratio grows with \(d\).
 \end{itemize}
 
-\paragraph{Reproducibility.} The benchmark script reproduces every number in the tables: E1
-sweep (20 trials per configuration, seed 42), E2 (deterministic), E3 (15 trials, seed 123),
+\paragraph{Reproducibility.} The benchmark script reproduces every number in
+\cref{tab:E1,tab:E2,tab:E3,tab:E4} (E1--E5, in release \texttt{v1.0.1}): E1 sweep
+(20 trials per configuration, seed 42), E2 (deterministic), E3 (15 trials, seed 123),
 E4 (5 dimensions $\times$ 4 scales, single instance per cell, seed 77), E5
-(deterministic). Times are medians over 15--50 repetitions after warm-up, with BLAS threads
-pinned to one.
+(deterministic). Experiment E6 (\cref{tab:E6}) is supplementary and is not part of
+release \texttt{v1.0.1}; its script and CSV will be added in the next release. Times
+are medians over 15--50 repetitions after warm-up, with BLAS threads pinned to one.
 
 %====================================================
 \section{Discussion and limitations}\label{sec:discussion}
@@ -1037,73 +1316,97 @@ pinned to one.
 
 \paragraph{What is claimed.} An a posteriori certificate for the computed output that
 separates structural, input, and exponentiation errors and is built from a priori
-quantities (\cref{thm:cert-computational} with \cref{lem:fwd}). A checkable spectral-path
-condition with an explicit constant for the logarithm perturbation estimate when the
-reference is unitary (\cref{prop:Llog-checkable}), which gives a non-circular bound for
-multi-product formulas (\cref{prop:mpf-quant}). A computable enclosure of \(\delta_m\). The
-same certificate form for the polar factor (\cref{prop:polar-nearest,prop:polar-cert}). A
-matrix-free pathway (\cref{prop:matrix-free-cert}).
+quantities (\cref{thm:cert-computational} with \cref{lem:fwd}). A checkable
+spectral-path condition with an explicit constant for the logarithm perturbation
+estimate when the reference is unitary (\cref{prop:Llog-checkable}), which gives a
+non-circular bound for multi-product formulas (\cref{prop:mpf-quant}). A computable
+enclosure of \(\delta_m\). The same certificate form for the polar factor
+(\cref{prop:polar-nearest,prop:polar-cert}). A matrix-free pathway
+(\cref{prop:matrix-free-cert}). A small-scale sparse demonstration (E6) showing that
+the projection inherits sparsity while polar requires a dense \(M\).
 
-\paragraph{What is not claimed.} The structural inequalities (Duhamel, logarithmic norm,
-singular-value bounds) are standard. Trotter products do not lose unitarity. PEGE has no
-accuracy or timing advantage over polar in the dense regime: in \cref{tab:E3} polar is
-\(1.4\)--\(2.7\times\) faster with the same accuracy. A sparsity advantage is plausible but
-not benchmarked. \(\mathcal C\) has no universal order; \cref{prop:mpf-quant} is an upper
-bound conditional on the spectral-path hypothesis and on \(\eps_{\rm MPF}\), which is
-conjectural for time-dependent Hamiltonians \cite{Watkins2024}.
+\paragraph{What is not claimed.} The structural inequalities (Duhamel, logarithmic
+norm, singular-value bounds) are standard. Trotter products do not lose unitarity.
+PEGE has no accuracy advantage over polar in the dense regime: in \cref{tab:E3} the
+two corrections agree to at least three significant digits, and the timing difference
+favors polar at \(d\le64\) (implementation detail, not algorithmic complexity; see
+footnote on timing). A sparsity advantage is demonstrated at small scale (E6) but not
+at asymptotic sizes. \(\mathcal C\) has no universal order;
+\cref{prop:mpf-quant} is an upper bound conditional on the spectral-path hypothesis
+and on \(\eps_{\rm MPF}\), which is conjectural for time-dependent Hamiltonians
+\cite{Watkins2024}.
 
 \paragraph{Limitations.}
 \begin{enumerate}[label=(\roman*)]
-\item The certificate requires independent \(\eps_{\rm input}\) and \(\eps_{\exp}\). The
-former comes from \cref{lem:fwd} or from an MPF order bound; the latter rests on
+\item The certificate requires independent \(\eps_{\rm input}\) and \(\eps_{\exp}\).
+The former comes from \cref{lem:fwd} or from an MPF order bound; the latter rests on
 \cref{ass:eta}, which is not proved for floating-point scaling and squaring. Both are
-problem-dependent in tightness.
+problem-dependent in tightness. \Cref{rem:eta-practice} lists the routes to supply
+\(\eta\) in practice.
 \item \(L_{\log}\) grows near the branch cut; the sufficient condition of
 \cref{prop:Llog-checkable} rejects 7 of the 18 multi-product configurations
 (\cref{tab:E2}).
 \item Certificates with \(\norm{S}_2\) require a rigorous spectral-norm computation;
-\(\norm{S}_F\) is a certified but more conservative substitute, and Lanczos Ritz values do
-not certify.
-\item In logarithm mode, the \(O(d^3)\) logarithm dominates; generator mode is preferred
-when \(\widetilde A\) is available. Moreover, \cref{prop:Llog-checkable} requires a unitary
-reference \(U_\star\) with a known margin, which is not available in the pure logarithm
-mode; direct verification of the spectral path is required instead.
+\(\norm{S}_F\) is a certified but more conservative substitute, and Lanczos Ritz
+values do not certify.
+\item In logarithm mode, the \(O(d^3)\) logarithm dominates; generator mode is
+preferred when \(\widetilde A\) is available. Moreover, \cref{prop:Llog-checkable}
+requires a unitary reference \(U_\star\) with a known margin, which is not available
+in the pure logarithm mode; direct verification of the spectral path is required
+instead.
 \item In the dense regime all methods cost \(O(d^3)\) and there is no asymptotic
-separation. The potential value of PEGE is in the structured regime, where \(K\) stays
-sparse and \(e^Kv\) can be evaluated matrix-free; the exponential \(e^K\) itself is
-generally dense. This regime is not benchmarked here.
-\item The experiments cover small dense, structured, and multi-product cases (\(q\le4\)).
-The input bound \(e^{\gam\norm{E}_2}-1\) of \cref{lem:fwd} is coarse (overestimates the
-true input error by about \(2\times\)), producing false rejections near the tolerance
-boundary in E4 while never producing false accepts. Hardware-controlled timings, larger
-structured runs, and statistical tests with \(n\ge10\) per cell remain to be executed.
+separation. The potential value of PEGE is in the structured regime; the sparse
+demonstration E6 is a first step, not a full benchmark. A systematic sparse benchmark
+with \(d\ge 2^{10}\) and structured Hamiltonians is left to future work.
+\item \label{item:disc-vi} The experiments cover small dense, structured, and
+multi-product cases (\(q\le7\) in E6, \(q\le4\) elsewhere). The input bound
+\(e^{\gam\norm{E}_2}-1\) of \cref{lem:fwd} is coarse (overestimates the true input
+error by about \(2\times\)), producing false rejections near the tolerance boundary in
+E4 while never producing false accepts. Hardware-controlled timings, larger sparse
+runs, and statistical tests with \(n\ge10\) per cell remain to be executed.
 \end{enumerate}
 
 %====================================================
 \section{Conclusion}\label{sec:conclusion}
 %====================================================
 
-For \(\widetilde A=K+S\), \(e^K\) is unitary, \(\norm{e^{\widetilde A}-e^K}_2\le e^{\norm{S}_2}-1\),
-and \(\norm{U_{\rm approx}^\dagger U_{\rm approx}-I}_2\le e^{2\norm{S}_2}-1\); both bounds
-are standard. The paper adds a forward-from-backward lemma (\cref{lem:fwd}) with an explicit
-assumption on the exponentiation backward error (\cref{ass:eta}); a checkable spectral-path
-condition with an explicit \(L_{\log}\) (\cref{prop:Llog-checkable}); a computational
-certificate with separate structural, input, and exponentiation terms
+For \(\widetilde A=K+S\), \(e^K\) is unitary,
+\(\norm{e^{\widetilde A}-e^K}_2\le e^{\norm{S}_2}-1\), and
+\(\norm{U_{\rm approx}^\dagger U_{\rm approx}-I}_2\le e^{2\norm{S}_2}-1\); both bounds
+are standard. The paper adds a forward-from-backward lemma (\cref{lem:fwd}) with an
+explicit assumption on the exponentiation backward error (\cref{ass:eta}); a checkable
+spectral-path condition with an explicit \(L_{\log}\) (\cref{prop:Llog-checkable}); a
+computational certificate with separate structural, input, and exponentiation terms
 (\cref{thm:cert-computational}); a polar-factor certificate of the same form
 (\cref{prop:polar-nearest,prop:polar-cert}); a matrix-free extension
-(\cref{prop:matrix-free-cert}); and a decision table (\cref{tab:decision}) that sets
-projection, which keeps sparse structure, against polar, which gives the nearest unitary and
-is faster when dense. At small scale, the logarithmic bound holds in every configuration
+(\cref{prop:matrix-free-cert}); a complexity comparison
+(\cref{tab:complexity}) and a decision table (\cref{tab:decision}) that set projection,
+which keeps sparse structure, against polar, which gives the nearest unitary and is
+faster when dense; and a sparse demonstration (E6) showing the crossover at
+\(d\approx128\). At small scale, the logarithmic bound holds in every configuration
 where its checkable condition holds, the certificate covers all tested runs, and the
 acceptance criterion produces no false acceptance and some false rejections near the
-tolerance boundary. Hardware-controlled timings, larger structured runs, and statistical
+tolerance boundary. Hardware-controlled timings, larger sparse runs, and statistical
 tests remain to be done.
 
 \section*{Data and code availability}
-The benchmark script, the CSV outputs, and the figure-generation script are deposited at
-\url{https://doi.org/10.5281/zenodo.XXXXXXX} (placeholder DOI, to be replaced before
-publication) and mirrored at
-\url{https://github.com/matematicas521GitHub/pege-certificates}.
+The benchmark script (\texttt{code/benchmark\_reproducible.py}), the CSV outputs
+for experiments E1--E5 (\texttt{data/results\_E1\_raw.csv} through
+\texttt{data/results\_E5\_raw.csv}), and the figure-generation script are archived
+on Zenodo (release \texttt{v1.0.1}, MIT license,
+\url{https://doi.org/10.5281/zenodo.25389488}) and mirrored on GitHub at
+\url{https://github.com/matematicas521GitHub/certified-unitary-exponentiation}.
+Running the benchmark script regenerates the CSV files from fixed random seeds
+(42 for E1, 123 for E3, and 77 for E4; deterministic for E2 and E5) in the
+reported software environment: NumPy~2.1.3, SciPy~1.14.1, and mpmath~1.3.0
+(with Python~3.x in IEEE-754 \texttt{float64}/\texttt{complex128} and BLAS
+threads pinned to~1; verify the exact patch version of Python in the environment
+record). Experiment E6 (\cref{tab:E6}) is a supplementary sparse demonstration
+run with the same protocol; its script and CSV output are not part of release
+\texttt{v1.0.1} and are planned for a subsequent release (\texttt{v1.1.0}) prior
+to final publication. The \texttt{CITATION.cff} file at the repository root
+provides the DOI, the version (\texttt{1.0.1}), and the contact address
+(\texttt{matematicas527@gmail.com}).
 
 \section*{Author contributions}
 The author is the sole contributor.
@@ -1115,22 +1418,26 @@ The author declares no conflict of interest.
 No external funding was received for this work.
 
 \section*{Use of AI tools}
-During preparation, the author used large language models for language editing, structural
-revision, and code review. The author takes full responsibility for the scientific content,
-mathematical proofs, and numerical results.
+During preparation, the author used large language models for language editing,
+structural revision, and code review. The author takes full responsibility for the
+scientific content, mathematical proofs, and numerical results.
 
 %====================================================
 \appendix
 \section{Executable benchmark code}\label{app:code}
 %====================================================
 
-The benchmark \texttt{pege\_benchmark.py} reproduces \cref{tab:E1,tab:E2,tab:E3,tab:E4}.
-The code below is aligned with the notation of the theorems: \(\mathcal C=\norm{S}_F\) is
-used in \(B_{\rm total}\), matching \cref{thm:cert-computational}. Key functions:
+The benchmark \texttt{code/benchmark\_reproducible.py} (release \texttt{v1.0.1},
+Zenodo DOI \texttt{10.5281/zenodo.25389488}) reproduces
+\cref{tab:E1,tab:E2,tab:E3,tab:E4}; experiment E6 (\cref{tab:E6}) is supplementary and
+will be included in the next release. The code below is aligned with the notation
+of the theorems: \(\mathcal C=\norm{S}_F\) is used in \(B_{\rm total}\), matching
+\cref{thm:cert-computational}. Key functions:
 
 \begin{verbatim}
 import numpy as np
-from scipy.linalg import expm, logm, polar, norm
+from scipy.linalg import expm, norm
+from scipy.sparse.linalg import expm_multiply
 
 def project_anti_hermitian(A):
     A_H = A.conj().T
@@ -1152,7 +1459,7 @@ def certify_Llog(U_star, U):
 
 def eta_al_mohy_higham(norm_K):
     """Heuristic backward-error value eta = u*(s+1) used for scipy.expm.
-    This is NOT a published bound; see Remark on the value of eta.
+    This is NOT a published bound; see Remark on obtaining eta in practice.
     The Al-Mohy-Higham algorithm uses a 1-norm estimate; here we use ||K||_2
     as a proxy, which is conservative for the squaring count."""
     u = np.finfo(np.float64).eps / 2.0
@@ -1172,51 +1479,77 @@ def pege_from_generator(A_tilde, eps_input, tau=None, eps_exp=None):
     if tau is not None and B_total > tau:
         return dict(U_hat=None, C=C, B_total=B_total, accepted=False)
     return dict(U_hat=expm(K), C=C, B_total=B_total, accepted=True)
+
+def polar_correction(M, eps_input, S=None, tau=None):
+    """Polar correction. Uses e^{||S||_2}-1 when S is available
+    (Prop. polar-cert (iii)); otherwise uses the tighter delta_polar = ||M - Q||_2.
+
+    If S is provided, it MUST satisfy M = exp(K + S) for some anti-Hermitian K
+    (i.e., S is the Hermitian component of log M); otherwise the resulting
+    B_struct is not a valid bound. When M is formed via expm(A_tilde), eps_input
+    must absorb the exponentiation error (<= e^{eta}-1 by Lemma fwd)."""
+    P, sig, Rh = np.linalg.svd(M, full_matrices=False)
+    Q = P @ Rh
+    delta_polar = float(np.max(np.abs(sig - 1.0)))
+    if S is not None:
+        B_struct = float(np.exp(norm(S, ord=2)) - 1.0)
+    else:
+        B_struct = delta_polar
+    B_total = eps_input + B_struct
+    if tau is not None and B_total > tau:
+        return dict(Q=Q, B_total=B_total, accepted=False)
+    return dict(Q=Q, B_total=B_total, accepted=True)
 \end{verbatim}
 
-\noindent\textbf{Note.} The function \texttt{eta\_al\_mohy\_higham} returns the heuristic
-value \(\eta=u\,(s+1)\) of the remark on the value of \(\eta\); it is not a published bound.
-For a different \texttt{expm} implementation, the corresponding bound or a calibrated value
-must be substituted. The function \texttt{pege\_from\_generator} uses \(\mathcal C=\norm{S}_F\)
-in \(B_{\rm total}\), matching \cref{thm:cert-computational} and the tables. The local
-variable \texttt{omega} corresponds to the margin \(\omega\) of
-\cref{prop:Llog-checkable}. For large sparse \(S\), the exact Frobenius norm is replaced by
-an a priori structural bound; see \cref{rem:frob-vs-spec}.
+\noindent\textbf{Note.} The function \texttt{eta\_al\_mohy\_higham} returns the
+heuristic value \(\eta=u\,(s+1)\) of \cref{rem:pade-vs-expm}; it is not a published
+bound. For a different \texttt{expm} implementation, the corresponding bound or a
+calibrated value must be substituted; see \cref{rem:eta-practice}. The function
+\texttt{pege\_from\_generator} uses \(\mathcal C=\norm{S}_F\) in \(B_{\rm total}\),
+matching \cref{thm:cert-computational} and the tables. The local variable
+\texttt{omega} corresponds to the margin \(\omega\) of \cref{prop:Llog-checkable}. For
+large sparse \(S\), the exact Frobenius norm is replaced by an a priori structural
+bound; see \cref{rem:frob-vs-spec}. The function \texttt{polar\_correction} implements
+\cref{alg:polar} and uses \(e^{\norm{S}_2}-1\) when \(S\) is available (matching the
+PEGE form for comparison) and \(\delta_{\rm polar}\) otherwise (tighter).
 
 \begin{thebibliography}{99}
 
-\bibitem{Higham2005} N.~J. Higham, \emph{The scaling and squaring method for the matrix
-exponential revisited}, SIAM J. Matrix Anal. Appl. \textbf{26} (2005), 1179--1193.
-\href{https://doi.org/10.1137/04061101X}{doi:10.1137/04061101X}.
+\bibitem{Higham2005} N.~J. Higham, \emph{The scaling and squaring method for the
+matrix exponential revisited}, SIAM J. Matrix Anal. Appl. \textbf{26} (2005),
+1179--1193. \href{https://doi.org/10.1137/04061101X}{doi:10.1137/04061101X}.
 
 \bibitem{Higham1986} N.~J. Higham, \emph{Computing the polar decomposition---with
 applications}, SIAM J. Sci. Stat. Comput. \textbf{7} (1986), 1160--1174.
 \href{https://doi.org/10.1137/0907079}{doi:10.1137/0907079}.
 
-\bibitem{Higham2008} N.~J. Higham, \emph{Functions of Matrices: Theory and Computation},
-SIAM, 2008. \href{https://doi.org/10.1137/1.9780898717778}{doi:10.1137/1.9780898717778}.
+\bibitem{Higham2008} N.~J. Higham, \emph{Functions of Matrices: Theory and
+Computation}, SIAM, 2008. \href{https://doi.org/10.1137/1.9780898717778}
+{doi:10.1137/1.9780898717778}.
 
-\bibitem{AlMohyHigham2009} A.~H. Al-Mohy, N.~J. Higham, \emph{A new scaling and squaring
-algorithm for the matrix exponential}, SIAM J. Matrix Anal. Appl. \textbf{31} (2009),
-970--989. \href{https://doi.org/10.1137/09074721X}{doi:10.1137/09074721X}.
+\bibitem{AlMohyHigham2009} A.~H. Al-Mohy, N.~J. Higham, \emph{A new scaling and
+squaring algorithm for the matrix exponential}, SIAM J. Matrix Anal. Appl. \textbf{31}
+(2009), 970--989. \href{https://doi.org/10.1137/09074721X}{doi:10.1137/09074721X}.
 
 \bibitem{AlMohyHighamRelton2013} A.~H. Al-Mohy, N.~J. Higham, S.~D. Relton,
 \emph{Computing the Fr\'echet derivative of the matrix logarithm and estimating the
 condition number}, SIAM J. Sci. Comput. \textbf{35} (2013), C394--C410.
 \href{https://doi.org/10.1137/120885991}{doi:10.1137/120885991}.
 
-\bibitem{KenneyLaub1989} C.~S. Kenney, A.~J. Laub, \emph{Condition estimates for matrix
-functions}, SIAM J. Matrix Anal. Appl. \textbf{10} (1989), 191--209.
+\bibitem{KenneyLaub1989} C.~S. Kenney, A.~J. Laub, \emph{Condition estimates for
+matrix functions}, SIAM J. Matrix Anal. Appl. \textbf{10} (1989), 191--209.
 \href{https://doi.org/10.1137/0610014}{doi:10.1137/0610014}.
 
-\bibitem{Bader2022} P.~Bader, S.~Blanes, F.~Casas, M.~Seydao\u{g}lu, \emph{An efficient
-algorithm to compute the exponential of skew-Hermitian matrices for the time integration of
-the Schr\"odinger equation}, Math. Comput. Simul. \textbf{194} (2022), 383--400.
-\href{https://doi.org/10.1016/j.matcom.2021.12.002}{doi:10.1016/j.matcom.2021.12.002}.
+\bibitem{Bader2022} P.~Bader, S.~Blanes, F.~Casas, M.~Seydao\u{g}lu, \emph{An
+efficient algorithm to compute the exponential of skew-Hermitian matrices for the time
+integration of the Schr\"odinger equation}, Math. Comput. Simul. \textbf{194} (2022),
+383--400. \href{https://doi.org/10.1016/j.matcom.2021.12.002}
+{doi:10.1016/j.matcom.2021.12.002}.
 
-\bibitem{Blanes2025} S.~Blanes, N.~Kopylov, M.~Seydao\u{g}lu, \emph{Efficient scaling
-and squaring method for the matrix exponential}, SIAM J. Matrix Anal. Appl. \textbf{46}
-(2025), 74--93. \href{https://doi.org/10.1137/24M1657250}{doi:10.1137/24M1657250}.
+\bibitem{Blanes2025} S.~Blanes, N.~Kopylov, M.~Seydao\u{g}lu, \emph{Efficient
+scaling and squaring method for the matrix exponential}, SIAM J. Matrix Anal. Appl.
+\textbf{46} (2025), 74--93. \href{https://doi.org/10.1137/24M1657250}
+{doi:10.1137/24M1657250}.
 
 \bibitem{ChildsWiebe2012} A.~M. Childs, N.~Wiebe, \emph{Hamiltonian simulation using
 linear combinations of unitary operations}, Quantum Inf. Comput. \textbf{12} (2012),
@@ -1227,23 +1560,27 @@ linear combinations of unitary operations}, Quantum Inf. Comput. \textbf{12} (20
 \href{https://arxiv.org/abs/1907.11679}{arXiv:1907.11679}.
 
 \bibitem{Watkins2024} J.~Watkins, N.~Wiebe, A.~Roggero, D.~Lee, \emph{Time-Dependent
-Hamiltonian Simulation Using Discrete-Clock Constructions}, PRX Quantum \textbf{5} (2024),
-040316. \href{https://doi.org/10.1103/PRXQuantum.5.040316}{doi:10.1103/PRXQuantum.5.040316}.
+Hamiltonian Simulation Using Discrete-Clock Constructions}, PRX Quantum \textbf{5}
+(2024), 040316. \href{https://doi.org/10.1103/PRXQuantum.5.040316}
+{doi:10.1103/PRXQuantum.5.040316}.
 
-\bibitem{Zhuk2024} S.~Zhuk, N.~F. Robertson, S.~Bravyi, \emph{Trotter error bounds and
-dynamic multi-product formulas for Hamiltonian simulation}, Phys. Rev. Research \textbf{6}
-(2024), 033309. \href{https://doi.org/10.1103/PhysRevResearch.6.033309}{doi:10.1103/PhysRevResearch.6.033309}.
+\bibitem{Zhuk2024} S.~Zhuk, N.~F. Robertson, S.~Bravyi, \emph{Trotter error bounds
+and dynamic multi-product formulas for Hamiltonian simulation}, Phys. Rev. Research
+\textbf{6} (2024), 033309. \href{https://doi.org/10.1103/PhysRevResearch.6.033309}
+{doi:10.1103/PhysRevResearch.6.033309}.
 
-\bibitem{TrefethenEmbree2005} L.~N. Trefethen, M.~Embree, \emph{Spectra and Pseudospectra:
-The Behavior of Nonnormal Matrices and Operators}, Princeton University Press, 2005.
-\href{https://doi.org/10.1515/9781400825712}{doi:10.1515/9781400825712}.
+\bibitem{TrefethenEmbree2005} L.~N. Trefethen, M.~Embree, \emph{Spectra and
+Pseudospectra: The Behavior of Nonnormal Matrices and Operators}, Princeton University
+Press, 2005. \href{https://doi.org/10.1515/9781400825712}{doi:10.1515/9781400825712}.
 
-\bibitem{Saad2011} Y.~Saad, \emph{Numerical Methods for Large Eigenvalue Problems}, 2nd
-ed., SIAM, 2011. \href{https://doi.org/10.1137/1.9781611970739}{doi:10.1137/1.9781611970739}.
+\bibitem{Saad2011} Y.~Saad, \emph{Numerical Methods for Large Eigenvalue Problems},
+2nd ed., SIAM, 2011. \href{https://doi.org/10.1137/1.9781611970739}
+{doi:10.1137/1.9781611970739}.
 
 \bibitem{HochbruckLubich1997} M.~Hochbruck, C.~Lubich, \emph{On Krylov subspace
 approximations to the exponential of skew-Hermitian operators}, SIAM J. Numer. Anal.
-\textbf{34} (1997), 1911--1925. \href{https://doi.org/10.1137/S0036142995280572}{doi:10.1137/S0036142995280572}.
+\textbf{34} (1997), 1911--1925. \href{https://doi.org/10.1137/S0036142995280572}
+{doi:10.1137/S0036142995280572}.
 
 \end{thebibliography}
 
