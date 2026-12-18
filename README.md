@@ -134,6 +134,7 @@ MIT — see [LICENSE](LICENSE).
 
 ## Researcher & Outreach
 
-* **ORCID:** [0000-0002-5132-2769](https://orcid.org/0000-0002-5132-2769)
-* **GitHub:** [matematicas521GitHub](https://github.com/matematicas521GitHub)
-* **YouTube & Google Scholar:** Available via your researcher profile and channel links in `CITATION.cff` / `.zenodo.json`.
+- **ORCID:** [0000-0002-5132-2769](https://orcid.org/0000-0002-5132-2769)
+- **GitHub:** [matematicas521GitHub](https://github.com/matematicas521GitHub)
+- **Google Scholar:** [Fernando José Hernández Gómez](https://scholar.google.com/citations?hl=es&user=BhplfG8AAAAJ)
+- **YouTube:** [Math with Fernando Hernández](https://www.youtube.com/@fernandojosehernandezgomez7912)
