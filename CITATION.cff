@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Certified Unitary Exponentiation of Non-Anti-Hermitian Effective Generators: Projection Bounds, Logarithmic Perturbation, and A Posteriori Error Certification"
+title: "A Posteriori Error Certificates for Unitary Corrections of Non-Anti-Hermitian Effective Generators: Projection versus Polar Correction"
 message: >-
   If you use this software or data, please cite it using the metadata
   from this file.
@@ -7,17 +7,24 @@ type: software
 authors:
   - family-names: "Hernández Gómez"
     given-names: "Fernando José"
+    email: "matematicas527@gmail.com"
     orcid: "https://orcid.org/0000-0002-5132-2769"
-    affiliation: "Department of Investigation, Department of General Education (Mathematics), Keiser University Latin American Campus, San Marcos, Nicaragua"
-version: 1.0.0
+    affiliation: "Department of Investigation and Department of General Education (Mathematics), Keiser University Latin American Campus (KULAC), San Marcos, Carazo, Nicaragua"
+version: "1.0.1"
 date-released: "2026-12-18"
 license: MIT
+doi: "10.5281/zenodo.25389488"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25389488"
+    description: "Zenodo archive for release v1.0.1 (experiments E1-E5)"
 abstract: >-
   Companion code, verification suite, and benchmark datasets (E1-E5) for the
-  manuscript "Certified Unitary Exponentiation of Non-Anti-Hermitian Effective
-  Generators: Projection Bounds, Logarithmic Perturbation, and A Posteriori
-  Error Certification". Includes reproducible Python scripts, a Google Colab
-  notebook, raw CSV artifacts, supplementary figures, and the LaTeX manuscript.
+  manuscript "A Posteriori Error Certificates for Unitary Corrections of
+  Non-Anti-Hermitian Effective Generators: Projection versus Polar Correction".
+  Includes reproducible Python scripts, a Google Colab notebook, raw CSV
+  artifacts, supplementary figures, and the LaTeX manuscript. Experiment E6
+  is supplementary and planned for a subsequent v1.1.0 release.
 keywords:
   - matrix exponential
   - unitary matrices
@@ -29,9 +36,3 @@ keywords:
   - reproducible research
 url: "https://github.com/matematicas521GitHub/certified-unitary-exponentiation"
 repository-code: "https://github.com/matematicas521GitHub/certified-unitary-exponentiation"
-# Once Zenodo mints the DOI after publishing the v1.0.0 release, uncomment and update:
-# doi: "10.5281/zenodo.XXXXXXX"
-# identifiers:
-#   - type: doi
-#     value: "10.5281/zenodo.XXXXXXX"
-#     description: "Zenodo archive for version 1.0.0"
